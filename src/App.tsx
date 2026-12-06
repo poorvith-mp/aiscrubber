@@ -30,6 +30,7 @@ import { HomeWorkspace } from './components/HomeWorkspace';
 import { PageLoader } from './components/PageLoader';
 import { SponsorshipModal } from './components/SponsorshipModal';
 import { NAV_GROUPS, viewForShortcut, viewFromHash, type ToolView } from './lib/navigation';
+import { siteText } from './lib/siteText';
 import type { WorkflowSuccess, WorkflowSuccessKind } from './lib/sponsorship';
 
 const AboutWorkspace = lazy(() => import('./components/AboutWorkspace').then(({ AboutWorkspace }) => ({ default: AboutWorkspace })));
@@ -241,7 +242,7 @@ export function App() {
                 AIScrubber
               </span>
               <span className="font-mono text-[10px] text-[var(--accent)] font-semibold tracking-wider uppercase">
-                Privacy & Redaction Suite
+                {siteText('header.tagline', 'Privacy & Redaction Suite')}
               </span>
             </div>
           </button>
@@ -377,7 +378,7 @@ export function App() {
             <span className="font-bold text-[var(--text)]">AIScrubber</span>
             <span>·</span>
             <span>
-              Designed & Built by{' '}
+              {siteText('footer.credit', 'Designed & Built by')}{' '}
               <a
                 href="https://poorvithmp.com"
                 target="_blank"

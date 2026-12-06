@@ -14,14 +14,15 @@ This file is the single source of repo rules for every agent (Antigravity, Gemin
 | `src/workers/text.worker.ts` | Web worker for long text jobs |
 | `bin/` | `aiscrubber.js` (CLI), `aiscrubber-mcp.js` (MCP), `lib/` (MCP server, streaming, rules loader, text worker, staged-file check) |
 | `packs/` | Rule packs: `devops`, `healthcare`, `india-ids` |
-| `public/` | Static guide pages, `_headers`, `llms.txt`, `robots.txt`, `sitemap.xml` |
+| `public/` | Static guide pages, `_headers`, `llms.txt`, `robots.txt`, `sitemap.xml`, `_kit/content-schema.json` (editable text) |
+| `worker/` | Site Worker: `index.js` (CSP, bindings) and `site-kit.js` (verbatim copy from the admin repo) |
 | `tests/` | Vitest suites plus `package-smoke.mjs` |
 | `docs/` | `overview/`, `checklists/`, `TESTING.md`, assets, old Superpowers plans |
 | `backlog/` | Work not done |
 
 ## Commandments (breaking one blocks the review)
 
-1. **User content never leaves the machine.** No text, prompt, file, mapping or session key is sent to any server. The only network requests in the browser are Google Fonts and the public GitHub star count, and they carry no user data.
+1. **User content never leaves the machine.** No text, prompt, file, mapping or session key is sent to any server. The only network requests in the browser are Google Fonts, the public GitHub star count and the anonymous visit counter added by the site kit (`edge.poorvithmp.com`, page path and reading time only). None carry user content.
 2. **One engine, three surfaces.** Detection and replacement live in `scrubCore.js` / `sessionCore.js` / `rulesCore.js`. Browser, CLI and MCP must give the same output for the same input (`tests/cross-surface.test.ts`). Never fork detection logic into one surface.
 3. **Deterministic, not AI.** Detection is regex, checksums (Luhn, Verhoeff) and binary parsing. Never send content to an LLM to decide what's sensitive.
 4. **Originals are only revealed on purpose.** Scrub output holds counts, never the restoration dictionary. Masking writes a private key only to an explicitly new path and never overwrites. MCP returns or restores originals only with explicit flags (`tests/output-boundaries.test.ts`).
@@ -31,7 +32,7 @@ This file is the single source of repo rules for every agent (Antigravity, Gemin
 
 ## Workflow rules
 - Tests come with the code, in the same change. See `docs/TESTING.md`.
-- A change to the engine or a new detector: `docs/checklists/engine-change.md`. A release: `docs/checklists/release.md`.
+- A change to the engine or a new detector: `docs/checklists/engine-change.md`. A release: `docs/checklists/release.md`. Worker, CSP or network changes: `docs/checklists/security.md`.
 - Files shipped to npm are listed in `package.json` `files`. A new shared runtime file must be added there and covered by `tests/package-smoke.mjs`.
 - A change that makes a doc wrong fixes the doc in the same change (`README.md`, guide pages, in-app Docs, `docs/overview/`). New word → `CONTEXT.md`. New decision → `docs/overview/decisions.md`.
 - Work on `main`. Plain, short words in every document.
@@ -43,6 +44,9 @@ This file is the single source of repo rules for every agent (Antigravity, Gemin
 - **`.aiscrub.json` session keys hold originals.** They are git-ignored here; never log or print them.
 - **Large files stream** (over 64 MiB automatically). Streaming and in-memory paths must agree (`tests/stream.test.ts`).
 - **The sponsorship prompt** appears after a successful workflow (`src/lib/sponsorship.ts`); it must never block or gate the result.
+- **`worker/site-kit.js` is a verbatim copy** of the admin repo's `site-kit/site-kit.js`. Never edit it here; change the admin copy and copy it over (`npm run kit:check` in the admin catches drift).
+- **Editable text defaults must match the code.** Each `siteText('key', 'fallback')` / `siteList` in a component needs the same key and default in `public/_kit/content-schema.json` (`tests/site-content.test.ts`). Changing visible text means changing both.
+- **The CSP is the privacy fence.** Adding an origin to `worker/index.js` is a commandment 1 change: it needs a reason and a doc update. Never add `'unsafe-eval'` or `'unsafe-inline'` for scripts. Security checks: `docs/checklists/security.md`.
 - **`spec.md` and `launch.md` are old** (v2.3.0 plan and a superseded launch). Don't treat them as current truth.
 
 ## Where to look

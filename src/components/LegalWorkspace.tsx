@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useState } from 'react';
+import { siteText } from '../lib/siteText';
 
 export function LegalWorkspace() {
   const [tab, setTab] = useState<'privacy' | 'terms'>('privacy');
@@ -22,16 +23,16 @@ export function LegalWorkspace() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="badge-emerald">Legal & Transparency</span>
+            <span className="badge-emerald">{siteText('legal.badge', 'Legal & Transparency')}</span>
             <span className="text-xs text-[var(--muted)] font-mono">
-              MIT License · Zero Data Storage
+              {siteText('legal.tagline', 'MIT License · Zero Data Storage')}
             </span>
           </div>
           <h2 className="text-2xl md:text-3xl font-headline font-bold">
-            Privacy Policy & Terms of Service
+            {siteText('legal.title', 'Privacy Policy & Terms of Service')}
           </h2>
           <p className="text-sm text-[var(--muted)] mt-1">
-            Plain-English privacy commitments, browser-memory safety disclosures, and open-source terms.
+            {siteText('legal.intro', 'Plain-English privacy commitments, browser-memory safety disclosures, and open-source terms.')}
           </p>
         </div>
 
@@ -70,24 +71,24 @@ export function LegalWorkspace() {
           <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 space-y-1">
             <h3 className="font-bold text-sm flex items-center gap-2">
               <Lock size={16} />
-              The Local Content Processing Guarantee
+              {siteText('legal.privacy.guarantee.title', 'The Local Content Processing Guarantee')}
             </h3>
             <p className="text-xs text-emerald-200/90">
-              AIScrubber does not upload your input text, logs, photos, documents, redaction boxes, or token mappings. Those stay in your browser window.
+              {siteText('legal.privacy.guarantee.body', 'AIScrubber does not upload your input text, logs, photos, documents, redaction boxes, or token mappings. Those stay in your browser window.')}
             </p>
           </div>
 
           <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">1. Local In-Memory Processing</h4>
+            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.privacy.1.title', '1. Local In-Memory Processing')}</h4>
             <p>
-              When you paste text into the Text Scrubber, enhance prompts in the Prompt Enhancer, upload images into the Metadata Desk, or draw redactions in the Visual Redactor, all computation executes strictly inside your device's CPU and browser memory using client-side JavaScript, Web Workers, HTML5 Canvas APIs, and ArrayBuffers.
+              {siteText('legal.privacy.1.body', 'When you paste text into the Text Scrubber, enhance prompts in the Prompt Enhancer, upload images into the Metadata Desk, or draw redactions in the Visual Redactor, all computation executes strictly inside your device\'s CPU and browser memory using client-side JavaScript, Web Workers, HTML5 Canvas APIs, and ArrayBuffers.')}
             </p>
           </section>
 
           <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">2. Sensitive Content and External Requests</h4>
+            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.privacy.2.title', '2. Sensitive Content and External Requests')}</h4>
             <p>
-              We do not track, log, intercept, or transmit user-provided content, and we do not store sensitive drafts in cookies or external databases. The site does not run a page-analytics service. It requests the repository's public GitHub star count, and that request does not include pasted text, uploaded files, redaction data, or session keys.
+              {siteText('legal.privacy.2.body', 'We do not track, log, intercept, or transmit user-provided content, and we do not store sensitive drafts in cookies or external databases. We count anonymous page visits (no cookies, no personal data, and nothing when Do Not Track is on). It requests the repository\'s public GitHub star count, and that request does not include pasted text, uploaded files, redaction data, or session keys.')}
             </p>
           </section>
 
@@ -104,9 +105,9 @@ export function LegalWorkspace() {
           </section>
 
           <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">4. Third-Party AI Considerations</h4>
+            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.privacy.4.title', '4. Third-Party AI Considerations')}</h4>
             <p>
-              When you copy masked prompts from the Prompt Enhancer to third-party services (e.g. OpenAI, Anthropic, Google), those third parties operate under their respective privacy policies. AIScrubber enables you to mask confidential variables with synthetic constants (`{'{{API_SECRET_1}}'}`) before you send prompts to those services.
+              {siteText('legal.privacy.4.body', 'When you copy masked prompts from the Prompt Enhancer to third-party services (e.g. OpenAI, Anthropic, Google), those third parties operate under their respective privacy policies. AIScrubber enables you to mask confidential variables with synthetic constants (`{{API_SECRET_1}}`) before you send prompts to those services.')}
             </p>
           </section>
         </div>
@@ -116,9 +117,9 @@ export function LegalWorkspace() {
       {tab === 'terms' && (
         <div className="space-y-6 text-sm text-[var(--muted)] leading-relaxed">
           <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">1. Open Source MIT License</h4>
+            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.terms.1.title', '1. Open Source MIT License')}</h4>
             <p>
-              AIScrubber is free and open-source software distributed under the MIT License. You are granted permission to use, inspect, copy, modify, merge, and distribute the application for personal and commercial purposes.
+              {siteText('legal.terms.1.body', 'AIScrubber is free and open-source software distributed under the MIT License. You are granted permission to use, inspect, copy, modify, merge, and distribute the application for personal and commercial purposes.')}
             </p>
           </section>
 
@@ -137,9 +138,9 @@ export function LegalWorkspace() {
           </section>
 
           <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">4. Permitted Use</h4>
+            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.terms.4.title', '4. Permitted Use')}</h4>
             <p>
-              You agree to use AIScrubber in compliance with all applicable local, national, and international privacy laws and security regulations (including GDPR, HIPAA, and CCPA).
+              {siteText('legal.terms.4.body', 'You agree to use AIScrubber in compliance with all applicable local, national, and international privacy laws and security regulations (including GDPR, HIPAA, and CCPA).')}
             </p>
           </section>
         </div>

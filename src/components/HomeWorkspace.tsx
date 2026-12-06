@@ -19,20 +19,37 @@ import { useEffect, useState } from 'react';
 import type { ToolView } from '../lib/navigation';
 import { scrubBuiltIns } from '../lib/scrubCore.js';
 import { DEMO_SCENARIOS } from '../lib/demoScenarios';
+import { siteList, siteText } from '../lib/siteText';
 
 interface HomeWorkspaceProps {
   onSelectTool: (tool: ToolView) => void;
 }
 
-const ROTATING_PHRASES = [
-  'Removing Invisible Unicode & Copy Artifacts',
-  'Masking API Keys & Secrets for LLMs',
-  'Stripping C2PA Manifests & EXIF GPS Coordinates',
-  'Scrubbing PII & Bearer Tokens in Incident Logs',
-  'Redacting Sensitive Details in Screenshots',
+export const HOME_PHRASES = [
+  { text: 'Removing Invisible Unicode & Copy Artifacts' },
+  { text: 'Masking API Keys & Secrets for LLMs' },
+  { text: 'Stripping C2PA Manifests & EXIF GPS Coordinates' },
+  { text: 'Scrubbing PII & Bearer Tokens in Incident Logs' },
+  { text: 'Redacting Sensitive Details in Screenshots' },
+];
+
+export const HOME_GUARANTEES = [
+  { text: 'Processing Stays Local' },
+  { text: '100% In-Browser Memory' },
+  { text: 'Open Source MIT' },
+];
+
+export const HOME_STATS = [
+  { value: 'Local', label: 'Content Processing' },
+  { value: '100%', label: 'In-Browser Memory' },
+  { value: '5', label: 'Dedicated Engines' },
+  { value: '< 500 ms', label: '100 KB Scrub Target' },
 ];
 
 export function HomeWorkspace({ onSelectTool }: HomeWorkspaceProps) {
+  const phrases = siteList('home.hero.badges', HOME_PHRASES).map((p) => p.text);
+  const guarantees = siteList('home.hero.guarantees', HOME_GUARANTEES);
+  const stats = siteList('home.stats', HOME_STATS);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isScrubbedDemo, setIsScrubbedDemo] = useState(true);
   const [copiedDemo, setCopiedDemo] = useState(false);
@@ -40,10 +57,10 @@ export function HomeWorkspace({ onSelectTool }: HomeWorkspaceProps) {
   // Cycle security statements every 3.5s
   useEffect(() => {
     const timer = setInterval(() => {
-      setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
+      setPhraseIndex((prev) => (prev + 1) % phrases.length);
     }, 3500);
     return () => clearInterval(timer);
-  }, []);
+  }, [phrases.length]);
 
   const demoRawText = `// Production Incident Crash Dump
 Host: 192.168.1.144 | Environment: AWS_PROD
@@ -102,19 +119,19 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
         <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[var(--line)] bg-[var(--surface-sunken)] shadow-sm">
           <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-ping" />
           <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wide transition-all duration-300">
-            {ROTATING_PHRASES[phraseIndex]}
+            {phrases[phraseIndex % phrases.length]}
           </span>
         </div>
 
         {/* Headline */}
         <div className="space-y-4">
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-headline font-bold tracking-tight text-[var(--text)] leading-[1.08]">
-            Sanitize sensitive data <br className="hidden sm:inline" />
-            <span className="italic font-normal text-[var(--accent)]">before</span> it travels.
+            {siteText('home.hero.titleLead', 'Sanitize sensitive data')} <br className="hidden sm:inline" />
+            <span className="italic font-normal text-[var(--accent)]">{siteText('home.hero.titleAccent', 'before')}</span> {siteText('home.hero.titleTail', 'it travels.')}
           </h1>
 
           <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-2xl mx-auto">
-            The browser-local privacy desk. Remove invisible Unicode artifacts, mask prompt secrets with reversible constants, clean supported image metadata, and redact screenshots in memory.
+            {siteText('home.hero.intro', 'The browser-local privacy desk. Remove invisible Unicode artifacts, mask prompt secrets with reversible constants, clean supported image metadata, and redact screenshots in memory.')}
           </p>
         </div>
 
@@ -125,7 +142,7 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             onClick={() => onSelectTool('scrub')}
             className="btn-primary text-sm sm:text-base font-bold px-8 py-3.5 rounded-xl shadow-lg hover:scale-105 transition-all flex items-center gap-2 w-full sm:w-auto justify-center"
           >
-            <span>Launch Privacy Suite</span>
+            <span>{siteText('home.hero.ctaPrimary', 'Launch Privacy Suite')}</span>
             <ArrowRight size={18} />
           </button>
 
@@ -134,25 +151,19 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             onClick={() => onSelectTool('docs')}
             className="btn-secondary text-sm sm:text-base font-semibold px-6 py-3.5 rounded-xl flex items-center gap-2 w-full sm:w-auto justify-center hover:border-[var(--accent)] transition-all"
           >
-            <span>Explore Documentation</span>
+            <span>{siteText('home.hero.ctaSecondary', 'Explore Documentation')}</span>
             <ChevronRight size={16} />
           </button>
         </div>
 
         {/* Guarantees Tagline */}
         <div className="flex items-center justify-center gap-6 text-xs text-[var(--muted)] pt-2 flex-wrap font-mono">
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-[var(--accent)]" />
-            Processing Stays Local
-          </span>
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-[var(--accent)]" />
-            100% In-Browser Memory
-          </span>
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-[var(--accent)]" />
-            Open Source MIT
-          </span>
+          {guarantees.map((item, i) => (
+            <span key={i} className="flex items-center gap-1.5">
+              <CheckCircle2 size={14} className="text-[var(--accent)]" />
+              {item.text}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -165,10 +176,10 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             </div>
             <div>
               <h3 className="font-headline font-bold text-base sm:text-lg text-[var(--text)]">
-                Live Interactive Demonstration
+                {siteText('home.demo.title', 'Live Interactive Demonstration')}
               </h3>
               <p className="text-xs text-[var(--muted)]">
-                Toggle below to see deterministic tokenization in real time.
+                {siteText('home.demo.subtitle', 'Toggle below to see deterministic tokenization in real time.')}
               </p>
             </div>
           </div>
@@ -231,12 +242,12 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
       {/* 5 CORE ENGINES BENTO GRID */}
       <section className="space-y-6 max-w-5xl mx-auto">
         <div className="text-center space-y-2">
-          <span className="badge-emerald">Five Dedicated Engines</span>
+          <span className="badge-emerald">{siteText('home.engines.badge', 'Five Dedicated Engines')}</span>
           <h2 className="text-2xl sm:text-4xl font-headline font-bold text-[var(--text)]">
-            The Complete Browser-Local Privacy Suite
+            {siteText('home.engines.title', 'The Complete Browser-Local Privacy Suite')}
           </h2>
           <p className="text-sm text-[var(--muted)] max-w-xl mx-auto">
-            Choose the exact engine required for your task. Zero configuration, zero cloud roundtrips.
+            {siteText('home.engines.intro', 'Choose the exact engine required for your task. Zero configuration, zero cloud roundtrips.')}
           </p>
         </div>
 
@@ -253,12 +264,12 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  Text Scrubber
+                  {siteText('home.engine.scrub.title', 'Text Scrubber')}
                 </h3>
                 <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
               </div>
               <p className="text-xs text-[var(--muted)] leading-relaxed">
-                Scan logs, emails, and source code against 9 built-in detector classes plus custom rules. Review a tokenized diff before sharing.
+                {siteText('home.engine.scrub.body', 'Scan logs, emails, and source code against 9 built-in detector classes plus custom rules. Review a tokenized diff before sharing.')}
               </p>
             </div>
           </a>
@@ -275,12 +286,12 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  Prompt Enhancer
+                  {siteText('home.engine.prompt.title', 'Prompt Enhancer')}
                 </h3>
                 <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
               </div>
               <p className="text-xs text-[var(--muted)] leading-relaxed">
-                Mask confidential variables with constants (`{'{{API_KEY_1}}'}`), download a session key, query ChatGPT/Claude safely, and restore AI responses in 1 click.
+                {siteText('home.engine.prompt.body', 'Mask confidential variables with constants (`{{API_KEY_1}}`), download a session key, query ChatGPT/Claude safely, and restore AI responses in 1 click.')}
               </p>
             </div>
           </a>
@@ -300,12 +311,12 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  AI Text Watermark & Unicode Cleaner
+                  {siteText('home.engine.watermark.title', 'AI Text Watermark & Unicode Cleaner')}
                 </h3>
                 <ArrowRight size={16} className="text-[var(--accent)] group-hover:translate-x-1 transition-all" />
               </div>
               <p className="text-xs text-[var(--muted)] leading-relaxed">
-                Remove selected zero-width and Tag Plane markers (`\u200B`, `\uFEFF`), normalize synthetic spaces, flag confusables, and optionally clean AI-style copy patterns.
+                {siteText('home.engine.watermark.body', 'Remove selected zero-width and Tag Plane markers (`\\u200B`, `\\uFEFF`), normalize synthetic spaces, flag confusables, and optionally clean AI-style copy patterns.')}
               </p>
             </div>
           </a>
@@ -322,12 +333,12 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  Metadata & C2PA Desk
+                  {siteText('home.engine.metadata.title', 'Metadata & C2PA Desk')}
                 </h3>
                 <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
               </div>
               <p className="text-xs text-[var(--muted)] leading-relaxed">
-                Inspect C2PA-compatible markers, edit standard author tags, and remove supported EXIF/GPS metadata from images locally.
+                {siteText('home.engine.metadata.body', 'Inspect C2PA-compatible markers, edit standard author tags, and remove supported EXIF/GPS metadata from images locally.')}
               </p>
             </div>
           </a>
@@ -344,12 +355,12 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  Visual Media Redactor
+                  {siteText('home.engine.media.title', 'Visual Media Redactor')}
                 </h3>
                 <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
               </div>
               <p className="text-xs text-[var(--muted)] leading-relaxed">
-                Interactive HTML5 Canvas tool to blur faces, pixelate sensitive credentials, and black out private numbers in screenshots before public sharing.
+                {siteText('home.engine.media.body', 'Interactive HTML5 Canvas tool to blur faces, pixelate sensitive credentials, and black out private numbers in screenshots before public sharing.')}
               </p>
             </div>
           </a>
@@ -358,30 +369,14 @@ Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
 
       {/* PRIVACY STATS COUNTER STRIP */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-        <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] text-center space-y-1">
-          <span className="text-2xl sm:text-3xl font-headline font-bold text-[var(--accent)]">
-            Local
-          </span>
-          <p className="text-xs text-[var(--muted)] font-mono">Content Processing</p>
-        </div>
-        <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] text-center space-y-1">
-          <span className="text-2xl sm:text-3xl font-headline font-bold text-[var(--text)]">
-            100%
-          </span>
-          <p className="text-xs text-[var(--muted)] font-mono">In-Browser Memory</p>
-        </div>
-        <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] text-center space-y-1">
-          <span className="text-2xl sm:text-3xl font-headline font-bold text-[var(--text)]">
-            5
-          </span>
-          <p className="text-xs text-[var(--muted)] font-mono">Dedicated Engines</p>
-        </div>
-        <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] text-center space-y-1">
-          <span className="text-2xl sm:text-3xl font-headline font-bold text-[var(--accent)]">
-            &lt; 500 ms
-          </span>
-          <p className="text-xs text-[var(--muted)] font-mono">100 KB Scrub Target</p>
-        </div>
+        {stats.map((stat, i) => (
+          <div key={i} className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] text-center space-y-1">
+            <span className={`text-2xl sm:text-3xl font-headline font-bold ${i % 3 === 0 ? 'text-[var(--accent)]' : 'text-[var(--text)]'}`}>
+              {stat.value}
+            </span>
+            <p className="text-xs text-[var(--muted)] font-mono">{stat.label}</p>
+          </div>
+        ))}
       </section>
     </div>
   );

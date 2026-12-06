@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
+import { siteText } from '../lib/siteText';
 
 // Exact PM Aperture logo mark from poorvithmp website
 function PoorvithApertureLogo({ className = 'w-12 h-12' }: { className?: string }) {
@@ -96,19 +97,19 @@ export function AboutWorkspace() {
           <div className="flex items-center justify-center md:justify-start gap-3">
             <PoorvithApertureLogo className="w-8 h-8 shrink-0" />
             <div className="flex items-center gap-2">
-              <span className="badge-emerald">Founder & Builder</span>
+              <span className="badge-emerald">{siteText('about.badge', 'Founder & Builder')}</span>
               <span className="text-xs text-[var(--muted)] font-mono">
-                Bengaluru, India
+                {siteText('about.location', 'Bengaluru, India')}
               </span>
             </div>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-headline font-bold text-[var(--text)]">
-            Poorvith M P
+            {siteText('about.name', 'Poorvith M P')}
           </h2>
 
           <p className="text-sm text-[var(--muted)] leading-relaxed max-w-xl">
-            19-year-old developer building browser-local privacy tools, agent systems, and high-taste web experiences.
+            {siteText('about.bio', '19-year-old developer building browser-local privacy tools, agent systems, and high-taste web experiences.')}
           </p>
 
           {/* Social Icons Bar */}
@@ -164,15 +165,15 @@ export function AboutWorkspace() {
       <div className="space-y-6">
         <h3 className="text-xl sm:text-2xl font-headline font-bold flex items-center gap-2.5 text-[var(--text)]">
           <Shield className="text-[var(--accent)]" size={24} />
-          Why I Built AIScrubber
+          {siteText('about.story.title', 'Why I Built AIScrubber')}
         </h3>
 
         <div className="prose-text text-sm sm:text-base leading-relaxed space-y-4 text-[var(--muted)]">
           <p>
-            I built AIScrubber for the exact moment before a draft, code snippet, screenshot, or document gets pasted into an AI service, shared in an issue, or sent over an email thread. The context is useful, but the private details inside it—API keys, bearer tokens, client IDs, email addresses, precise GPS coordinates, camera serial numbers—are not meant to travel with it.
+            {siteText('about.story.p1', 'I built AIScrubber for the exact moment before a draft, code snippet, screenshot, or document gets pasted into an AI service, shared in an issue, or sent over an email thread. The context is useful, but the private details inside it—API keys, bearer tokens, client IDs, email addresses, precise GPS coordinates, camera serial numbers—are not meant to travel with it.')}
           </p>
           <p>
-            Most redaction tools require uploading your sensitive files to a backend server. That defeats the entire purpose of redacting in the first place. AIScrubber runs 100% locally in your browser memory via Web Workers, HTML5 Canvas, and client-side ArrayBuffer parsers. Nothing is ever uploaded to any application server.
+            {siteText('about.story.p2', 'Most redaction tools require uploading your sensitive files to a backend server. That defeats the entire purpose of redacting in the first place. AIScrubber runs 100% locally in your browser memory via Web Workers, HTML5 Canvas, and client-side ArrayBuffer parsers. Nothing is ever uploaded to any application server.')}
           </p>
         </div>
       </div>
@@ -183,9 +184,9 @@ export function AboutWorkspace() {
           <div className="w-9 h-9 rounded-lg bg-[var(--accent-tint)] flex items-center justify-center text-[var(--accent)] mb-3">
             <Lock size={18} />
           </div>
-          <h4 className="font-bold text-sm text-[var(--text)]">100% In-Browser Execution</h4>
+          <h4 className="font-bold text-sm text-[var(--text)]">{siteText('about.pillar1.title', '100% In-Browser Execution')}</h4>
           <p className="text-xs text-[var(--muted)] leading-relaxed">
-            All text pattern matching, metadata inspection, and canvas blurring execute strictly inside your local browser instance.
+            {siteText('about.pillar1.body', 'All text pattern matching, metadata inspection, and canvas blurring execute strictly inside your local browser instance.')}
           </p>
         </div>
 
@@ -193,9 +194,9 @@ export function AboutWorkspace() {
           <div className="w-9 h-9 rounded-lg bg-[var(--accent-tint)] flex items-center justify-center text-[var(--accent)] mb-3">
             <Zap size={18} />
           </div>
-          <h4 className="font-bold text-sm text-[var(--text)]">Reversible AI Roundtrip</h4>
+          <h4 className="font-bold text-sm text-[var(--text)]">{siteText('about.pillar2.title', 'Reversible AI Roundtrip')}</h4>
           <p className="text-xs text-[var(--muted)] leading-relaxed">
-            Mask variables with constants before sending to LLMs, download your private key, and reconstruct the AI's response in 1 click.
+            {siteText('about.pillar2.body', 'Mask variables with constants before sending to LLMs, download your private key, and reconstruct the AI\'s response in 1 click.')}
           </p>
         </div>
 
@@ -203,9 +204,9 @@ export function AboutWorkspace() {
           <div className="w-9 h-9 rounded-lg bg-[var(--accent-tint)] flex items-center justify-center text-[var(--accent)] mb-3">
             <ShieldCheck size={18} />
           </div>
-          <h4 className="font-bold text-sm text-[var(--text)]">Multi-Format Metadata Desk</h4>
+          <h4 className="font-bold text-sm text-[var(--text)]">{siteText('about.pillar3.title', 'Multi-Format Metadata Desk')}</h4>
           <p className="text-xs text-[var(--muted)] leading-relaxed">
-            Inspect and remove supported EXIF GPS tags, camera identifiers, PNG text, and C2PA-compatible image markers locally.
+            {siteText('about.pillar3.body', 'Inspect and remove supported EXIF GPS tags, camera identifiers, PNG text, and C2PA-compatible image markers locally.')}
           </p>
         </div>
 
@@ -213,9 +214,9 @@ export function AboutWorkspace() {
           <div className="w-9 h-9 rounded-lg bg-[var(--accent-tint)] flex items-center justify-center text-[var(--accent)] mb-3">
             <Code2 size={18} />
           </div>
-          <h4 className="font-bold text-sm text-[var(--text)]">Open & Verifiable</h4>
+          <h4 className="font-bold text-sm text-[var(--text)]">{siteText('about.pillar4.title', 'Open & Verifiable')}</h4>
           <p className="text-xs text-[var(--muted)] leading-relaxed">
-            Built with React, TypeScript, and Tailwind CSS. Clean, inspectable source code available on GitHub.
+            {siteText('about.pillar4.body', 'Built with React, TypeScript, and Tailwind CSS. Clean, inspectable source code available on GitHub.')}
           </p>
         </div>
       </div>

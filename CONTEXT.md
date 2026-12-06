@@ -46,3 +46,9 @@
 
 **Cleaning profile.** A preset of which detectors and cleaners are on.
 - Lives in: `src/lib/cleaningProfiles.ts`.
+
+**Site kit.** The shared Worker module in front of the site: 503/451 pages, published text, security headers and CSP. A verbatim copy of the admin repo's `site-kit/site-kit.js`.
+- Lives in: `worker/site-kit.js` (never edit), `worker/index.js`.
+
+**Site text.** Marketing text Poorvith can edit from the admin. Keys and defaults are in `public/_kit/content-schema.json`; components read them with `siteText(key, fallback)`.
+- Lives in: `src/lib/siteText.ts`, `public/_kit/content-schema.json`.

@@ -1,12 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aiscrubber",
+  "main": "worker/index.js",
   "compatibility_date": "2026-08-16",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // HTML, robots.txt and the kit routes go through the Worker; built JS/CSS chunks skip it.
+    "run_worker_first": ["/*", "!/assets/*"]
+  },
+  // Settings and content published by the admin (read only here).
+  "kv_namespaces": [{ "binding": "SITE_KV", "id": "355206b01d0c4e73afc5c0684f3bd698" }],
+  // Daily crawler and AI agent counts (no IPs, no per-request rows).
+  "d1_databases": [{ "binding": "ANALYTICS_DB", "database_name": "analytics", "database_id": "895121f2-85ff-4a66-9128-e9539f47a749" }]
 }

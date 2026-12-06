@@ -28,6 +28,14 @@ import {
   Zap,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { siteList, siteText } from '../lib/siteText';
+
+export const DOCS_ROUNDTRIP_STEPS = [
+  { title: 'Step 1: Paste & Mask', body: 'Type your raw prompt. Secrets and endpoints are replaced with `{{API_SECRET_1}}`.' },
+  { title: 'Step 2: Download Key', body: 'Click "Download Key (.aiscrub)" to save your local mapping key.' },
+  { title: 'Step 3: Query AI', body: 'Send the masked prompt to ChatGPT or Claude. The AI solves the task using placeholder constants.' },
+  { title: 'Step 4: Restore', body: "Paste the AI's response in Tab 2 + your key. Original values are reconstructed automatically." },
+];
 
 interface DocArticle {
   id: string;
@@ -71,9 +79,11 @@ When user CUST-44912 (email: billing@partner.org) charges over $500, trigger web
         id: 'overview',
         category: 'getting-started',
         categoryLabel: 'Getting Started',
-        title: 'AIScrubber Overview',
-        description:
+        title: siteText('docs.overview.title', 'AIScrubber Overview'),
+        description: siteText(
+          'docs.overview.description',
           'A browser-local privacy desk and developer toolkit designed for the moment before sensitive text or media travels to AI services or public channels.',
+        ),
         headings: [
           { id: 'why-aiscrubber', title: 'Why AIScrubber Exists' },
           { id: 'core-architecture', title: 'Client-Side Architecture' },
@@ -82,16 +92,16 @@ When user CUST-44912 (email: billing@partner.org) charges over $500, trigger web
         content: (
           <div className="space-y-6 text-sm text-[var(--muted)] leading-relaxed">
             <p id="why-aiscrubber">
-              AIScrubber is an offline-capable privacy desk engineered to solve a fundamental dilemma: sharing enough context with AI models, collaborators, or issue trackers to solve problems without leaking sensitive secrets, credentials, or personal identifiers.
+              {siteText('docs.overview.intro', 'AIScrubber is an offline-capable privacy desk engineered to solve a fundamental dilemma: sharing enough context with AI models, collaborators, or issue trackers to solve problems without leaking sensitive secrets, credentials, or personal identifiers.')}
             </p>
 
             <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 space-y-1">
               <strong className="block text-sm font-bold flex items-center gap-1.5">
                 <ShieldCheck size={16} />
-                Core Security Guarantee
+                {siteText('docs.overview.guarantee.title', 'Core Security Guarantee')}
               </strong>
               <p className="text-xs text-emerald-200/90">
-                100% of data processing occurs in local browser memory or local Node.js processes. Text pattern matching, HTML5 canvas redactions, and binary EXIF stripping never make external network requests.
+                {siteText('docs.overview.guarantee.body', '100% of data processing occurs in local browser memory or local Node.js processes. Text pattern matching, HTML5 canvas redactions, and binary EXIF stripping never make external network requests.')}
               </p>
             </div>
 
@@ -481,25 +491,15 @@ When user CUST-44912 (email: billing@partner.org) charges over $500, trigger web
         content: (
           <div className="space-y-6 text-sm text-[var(--muted)] leading-relaxed">
             <h4 id="the-roundtrip-flow" className="text-base font-bold text-[var(--text)]">
-              The 4-Step Zero-Exposure Workflow
+              {siteText('docs.howItWorks.title', 'The 4-Step Zero-Exposure Workflow')}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-[var(--surface-sunken)] border border-[var(--line)] space-y-1">
-                <span className="font-bold text-[var(--text)] block">Step 1: Paste & Mask</span>
-                <span>Type your raw prompt. Secrets and endpoints are replaced with `{'{{API_SECRET_1}}'}`.</span>
-              </div>
-              <div className="p-3 rounded-xl bg-[var(--surface-sunken)] border border-[var(--line)] space-y-1">
-                <span className="font-bold text-[var(--text)] block">Step 2: Download Key</span>
-                <span>Click "Download Key (.aiscrub)" to save your local mapping key.</span>
-              </div>
-              <div className="p-3 rounded-xl bg-[var(--surface-sunken)] border border-[var(--line)] space-y-1">
-                <span className="font-bold text-[var(--text)] block">Step 3: Query AI</span>
-                <span>Send the masked prompt to ChatGPT or Claude. The AI solves the task using placeholder constants.</span>
-              </div>
-              <div className="p-3 rounded-xl bg-[var(--surface-sunken)] border border-[var(--line)] space-y-1">
-                <span className="font-bold text-[var(--text)] block">Step 4: Restore</span>
-                <span>Paste the AI's response in Tab 2 + your key. Original values are reconstructed automatically.</span>
-              </div>
+              {siteList('docs.howItWorks.steps', DOCS_ROUNDTRIP_STEPS).map((step, i) => (
+                <div key={i} className="p-3 rounded-xl bg-[var(--surface-sunken)] border border-[var(--line)] space-y-1">
+                  <span className="font-bold text-[var(--text)] block">{step.title}</span>
+                  <span>{step.body}</span>
+                </div>
+              ))}
             </div>
           </div>
         ),

@@ -10,3 +10,4 @@ One line each, newest first.
 - **Standing** · One shared engine for browser, CLI and MCP.
 - **Standing** · Deterministic detection only; no LLM calls.
 - **Standing** · Minimal dependencies, no native compile, Node 18+.
+- **2026-12-06** · The site runs behind the shared site kit (Worker in front of static assets) for maintenance mode, editable text and security headers. Static JS/CSS skip the Worker. The CSP allows only Google Fonts and the GitHub API beyond the kit's own needs.
