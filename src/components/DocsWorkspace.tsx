@@ -1,5 +1,6 @@
 import { BookOpen, Bot, Check, ChevronRight, Copy, FileCode2, FileText, Image as ImageIcon, Puzzle, Sparkles, Terminal, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { GUIDES, guidePath } from '../lib/guides';
 import { pathFor } from '../lib/navigation';
 import { siteList, siteText } from '../lib/siteText';
 
@@ -59,11 +60,7 @@ const PACKS = [
   ['healthcare', 'US and EU medical record numbers and patient tags.'],
 ];
 
-const GUIDES = [
-  ['Scrub logs before sharing them', '/guides/scrub-logs-before-sharing/'],
-  ['Mask a prompt and restore the reply', '/guides/mask-and-restore-ai-prompts/'],
-  ['Hide private details in everyday text', '/guides/hide-private-details-in-text/'],
-];
+const GUIDE_LINKS = GUIDES.map((guide) => [guide.title, guidePath(guide.slug)] as const);
 
 const MCP_CONFIG = `{
   "mcpServers": {
@@ -144,6 +141,12 @@ function ToolDoc({ Icon, title, path, children }: { Icon: LucideIcon; title: str
 
 export function DocsWorkspace() {
   const [active, setActive] = useState(SECTIONS[0].id);
+
+  // Links like /docs#mcp (from the guides) arrive before this page renders, so jump once it has.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   // Highlight the section being read in the contents list.
   useEffect(() => {
@@ -287,7 +290,7 @@ export function DocsWorkspace() {
             </ul>
             <div className="doc-guides">
               <h3>Step-by-step guides</h3>
-              {GUIDES.map(([title, href]) => (
+              {GUIDE_LINKS.map(([title, href]) => (
                 <a key={href} href={href} className="doc-guide">
                   <span className="tool-tile is-sm"><FileText size={20} /></span>
                   {title}

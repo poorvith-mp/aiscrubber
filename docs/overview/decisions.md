@@ -2,6 +2,7 @@
 
 One line each, newest first.
 
+- **2026-12-13** · Search data lives in `src/lib/seo.ts` (per-page card, keywords, FAQ) and `src/lib/guides.ts` (question-shaped guides). FAQ text is shown on the page and published as FAQPage data from the same list, so they cannot drift. Guides, the sitemap and `llms.txt` are generated (`npm run guides`) and committed as static HTML so crawlers and AI agents read them without JavaScript; a test fails if they are stale.
 - **2026-12-13** · First load: per-page HTML files with `modulepreload` for each page's chunk replace the spinner fallback; JSZip loads only when a ZIP is built; hero entrance motion moves but never hides content, so text and screens count as painted at once.
 - **2026-12-13** · Fonts are self-hosted (Latin subset of Figtree and IBM Plex Mono, OFL) instead of Google Fonts: one fewer origin in the CSP and no CSS-then-font request chain on first load.
 - **2026-12-12** · Unknown addresses get a real 404: the Worker compares the asset response's ETag with index.html's to tell the single-page fallback from a real file (guides, robots.txt), then serves the shell with status 404 and `noindex`. Docs and Privacy became single scrolling pages; the privacy page now lists exactly what the visit counter sends.

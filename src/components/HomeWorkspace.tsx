@@ -25,6 +25,7 @@ import {
 import { isPlainClick, NAV_ITEMS, pathFor, type ToolView } from '../lib/navigation';
 import { siteText } from '../lib/siteText';
 import { BrandLogo, GithubIcon } from './Brand';
+import { FaqList } from './FaqList';
 import { PRODUCT_ICONS } from './SiteHeader';
 
 interface HomeWorkspaceProps {
@@ -188,7 +189,6 @@ const PRIVACY_CARDS = [
 
 export function HomeWorkspace({ onSelectTool, onFeedback, starCount, light }: HomeWorkspaceProps) {
   const quick = useCopy();
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const landingRef = useReveal();
 
   const go = (view: ToolView) => (event: React.MouseEvent) => {
@@ -367,33 +367,14 @@ export function HomeWorkspace({ onSelectTool, onFeedback, starCount, light }: Ho
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="faq">
-        <h2 className="title-1">FAQs</h2>
-        <div>
-          <ul className="faq-list">
-            {HOME_FAQS.map((faq, i) => {
-              const open = openFaq === i;
-              return (
-                <li key={faq.q}>
-                  <h3>
-                    <button type="button" aria-expanded={open} aria-controls={`faq-${i}`} onClick={() => setOpenFaq(open ? null : i)}>
-                      <span>{faq.q}</span>
-                      <Plus size={20} className={`faq-icon ${open ? 'is-open' : ''}`} />
-                    </button>
-                  </h3>
-                  <div id={`faq-${i}`} className="faq-answer" hidden={!open}>
-                    <p>{faq.a}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <a href={pathFor('docs')} onClick={go('docs')} className="text-link mt-8 inline-flex items-center gap-1.5">
-            Read the full documentation <ChevronRight size={16} />
-          </a>
-        </div>
-      </section>
+      <FaqList faqs={HOME_FAQS}>
+        <a href={pathFor('docs')} onClick={go('docs')} className="text-link mt-8 inline-flex items-center gap-1.5">
+          Read the full documentation <ChevronRight size={16} />
+        </a>
+        <a href="/guides/" className="text-link mt-3 inline-flex items-center gap-1.5">
+          Browse step-by-step guides <ChevronRight size={16} />
+        </a>
+      </FaqList>
 
       {/* Open source card */}
       <section className="card-wide card-cta">

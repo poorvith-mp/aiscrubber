@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Block API keys and secrets at commit time with a Git hook | AIScrubber</title>
+<meta name="description" content="Stop keys, tokens and passwords from reaching Git history. Set up npx aiscrubber check --staged with Husky, lint-staged or pre-commit." />
+<link rel="canonical" href="https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/" />
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111016" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/guides/guide.css" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AIScrubber" />
+<meta property="og:title" content="Block API keys and secrets at commit time with a Git hook | AIScrubber" />
+<meta property="og:description" content="Stop keys, tokens and passwords from reaching Git history. Set up npx aiscrubber check --staged with Husky, lint-staged or pre-commit." />
+<meta property="og:url" content="https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/" />
+<meta property="og:image" content="https://aiscrubber.poorvithmp.com/social/og/docs.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="How to use AIScrubber: the Text Scrubber in your browser and npx aiscrubber in your terminal." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@poorvith_mp" />
+<meta name="twitter:title" content="Block API keys and secrets at commit time with a Git hook | AIScrubber" />
+<meta name="twitter:description" content="Stop keys, tokens and passwords from reaching Git history. Set up npx aiscrubber check --staged with Husky, lint-staged or pre-commit." />
+<meta name="twitter:image" content="https://aiscrubber.poorvithmp.com/social/x/docs.png" />
+<meta name="twitter:image:alt" content="How to use AIScrubber: the Text Scrubber in your browser and npx aiscrubber in your terminal." />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/#article","headline":"How to block API keys from being committed with a pre-commit hook","description":"Stop keys, tokens and passwords from reaching Git history. Set up npx aiscrubber check --staged with Husky, lint-staged or pre-commit.","url":"https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/","image":"https://aiscrubber.poorvithmp.com/social/og/docs.png","dateModified":"2026-12-13","inLanguage":"en","author":{"@type":"Person","@id":"https://poorvithmp.com/#person","name":"Poorvith M P","url":"https://poorvithmp.com"},"publisher":{"@type":"Person","@id":"https://poorvithmp.com/#person","name":"Poorvith M P","url":"https://poorvithmp.com"},"isPartOf":{"@type":"WebSite","@id":"https://aiscrubber.poorvithmp.com/#website","name":"AIScrubber","url":"https://aiscrubber.poorvithmp.com/"},"about":{"@id":"https://aiscrubber.poorvithmp.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIScrubber","item":"https://aiscrubber.poorvithmp.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aiscrubber.poorvithmp.com/guides/"},{"@type":"ListItem","position":3,"name":"Block API keys and secrets at commit time with a Git hook","item":"https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/"}]},{"@type":"FAQPage","@id":"https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/#faq","mainEntity":[{"@type":"Question","name":"I already committed a key. What now?","acceptedAnswer":{"@type":"Answer","text":"Rotate the key first, since it may already be copied. Then remove it from history with a tool such as git filter-repo and force-push, after warning your team."}}]}]}</script>
+</head>
+<body>
+<header class="g-head">
+  <a class="g-brand" href="/"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1d1c24"/><path d="M24 17h-8v30h8M40 17h8v30h-8" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="28.5" width="20" height="7" rx="2" fill="#8f88f2"/></svg><span>AIScrubber</span></a>
+  <nav aria-label="Main"><a href="/guides/">Guides</a><a href="/docs">Docs</a><a class="g-btn is-sm" href="/docs#pre-commit">Read the CLI docs</a></nav>
+</header>
+<main class="g-main">
+<nav class="g-crumbs" aria-label="Breadcrumb"><a href="/">AIScrubber</a> / <a href="/guides/">Guides</a></nav>
+<article>
+<p class="g-tool">CLI and MCP</p>
+<h1>How to block API keys from being committed with a pre-commit hook</h1>
+<p class="g-lede">A secret in Git history is public the moment the repository is, even after you delete it in a later commit. Check staged changes before each commit and fail if a key is about to go in.</p>
+<p><a class="g-btn" href="/docs#pre-commit">Read the CLI docs</a> <span class="g-note">Free. Nothing is uploaded.</span></p>
+<h2>Steps</h2>
+<ol class="g-steps"><li><strong>Try the check once</strong><span>Stage a change and run the command below. It exits 0 when clean, 1 when it finds something and 2 when it could not scan.</span></li><li><strong>Run it on every commit</strong><span>Add it to Husky or lint-staged, or to a pre-commit framework config.</span></li><li><strong>Fix, do not bypass</strong><span>Move the value into an environment variable or a secrets manager, then commit again.</span></li></ol>
+
+<h2>Check what is staged</h2><pre class="g-code"><code>npx aiscrubber check --staged</code></pre>
+<h2>lint-staged</h2><p>In package.json: &quot;lint-staged&quot;: { &quot;*&quot;: &quot;npx aiscrubber check --staged&quot; }</p>
+<h2>pre-commit framework</h2><p>Add a local hook with entry &quot;npx aiscrubber check --staged&quot;, language system and pass_filenames false.</p>
+<h2>Limitations</h2>
+<p>Binary files, symlinks and submodules are skipped and listed. A secret that was already committed stays in history: rotate it.</p>
+<section aria-labelledby="faq"><h2 id="faq">Questions</h2><details><summary>I already committed a key. What now?</summary><p>Rotate the key first, since it may already be copied. Then remove it from history with a tool such as git filter-repo and force-push, after warning your team.</p></details></section>
+<aside class="g-cta"><h2>CLI and MCP</h2><p>Runs in your browser. No account, no upload.</p><a class="g-btn" href="/docs#pre-commit">Read the CLI docs</a></aside>
+<p class="g-updated">Written by <a href="https://poorvithmp.com">Poorvith M P</a>, who builds AIScrubber. Updated <time datetime="2026-12-13">2026-12-13</time>.</p>
+</article>
+<section class="g-related" aria-labelledby="related"><h2 id="related">Related guides</h2><ul><li><a href="/guides/add-a-privacy-scrubber-to-claude-code-and-cursor/">How to add a privacy scrubber to Claude Code, Claude Desktop and Cursor</a></li><li><a href="/guides/remove-api-keys-before-pasting-into-chatgpt/">How to remove API keys and passwords before pasting into ChatGPT</a></li><li><a href="/guides/scrub-logs-before-sharing/">Scrub logs before sharing</a></li><li><a href="/guides/mask-and-restore-ai-prompts/">Mask and restore AI prompts</a></li></ul></section>
+</main>
+<footer class="g-foot">
+  <nav aria-label="Tools"><a href="/text-scrubber">Text Scrubber</a><a href="/watermark-cleaner">Watermark Cleaner</a><a href="/image-cleaner">Image Cleaner</a><a href="/docs">Docs</a><a href="/guides/">Guides</a><a href="/privacy">Privacy</a><a href="https://github.com/poorvith-mp/aiscrubber">GitHub</a></nav>
+  <p>AIScrubber is free and open source (MIT), built by <a href="https://poorvithmp.com">Poorvith M P</a>. Everything runs on your device.</p>
+</footer>
+</body>
+</html>

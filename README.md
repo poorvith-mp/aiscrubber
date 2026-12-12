@@ -1,5 +1,7 @@
 # AIScrubber
 
+![AIScrubber: one scrubber, three ways to use it. Browser, command line and MCP server.](https://raw.githubusercontent.com/poorvith-mp/aiscrubber/main/docs/assets/cover.png)
+
 AIScrubber is a browser-local privacy toolkit for cleaning sensitive text and images before they are shared with an AI service, issue tracker, or another person.
 
 [Open the web app](https://aiscrubber.poorvithmp.com) · [Report a bug](https://github.com/poorvith-mp/aiscrubber/issues)
@@ -134,7 +136,7 @@ Text batches accept up to 20 UTF-8 TXT/LOG/MD/JSON/CSV files, 5 MiB each and 20 
 
 Successful changed-output handoffs show a sponsorship modal. Closing is available after three seconds; payment is voluntary. Sponsorship never appears in exported content, CLI, MCP, or CI output.
 
-Task guides: [clean incident logs](https://aiscrubber.poorvithmp.com/guides/scrub-logs-before-sharing/), [mask and restore prompts](https://aiscrubber.poorvithmp.com/guides/mask-and-restore-ai-prompts/), [hide private text](https://aiscrubber.poorvithmp.com/guides/hide-private-details-in-text/).
+Step-by-step guides: [remove API keys before pasting into ChatGPT](https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/), [scrub logs](https://aiscrubber.poorvithmp.com/guides/scrub-logs-before-sharing/), [remove GPS from photos](https://aiscrubber.poorvithmp.com/guides/remove-gps-location-from-photos/), [remove hidden characters from ChatGPT text](https://aiscrubber.poorvithmp.com/guides/remove-hidden-characters-from-chatgpt-text/), [block secrets with a pre-commit hook](https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/), and [all guides](https://aiscrubber.poorvithmp.com/guides/).
 
 ## Accuracy and safety boundaries
 

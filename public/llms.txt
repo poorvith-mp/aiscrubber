@@ -1,25 +1,92 @@
 # AIScrubber
 
-> A zero-telemetry browser-local privacy desk, developer CLI, and Model Context Protocol (MCP) server engineered by Poorvith M P (https://poorvithmp.com).
+> AIScrubber is a free, open-source (MIT) set of privacy tools that remove secrets and personal data from text and images before you share them with an AI or another person. It runs in the browser, as a CLI (npx aiscrubber) and as an MCP server for Claude Code, Claude Desktop and Cursor. Nothing you paste or drop is uploaded. Built by Poorvith M P (https://poorvithmp.com).
 
-## Core Capabilities
-- **Image Cleaner**: Detects and removes supported EXIF/GPS, PNG text, and C2PA-compatible image metadata markers in local memory, and burns blur, pixelation or blackout regions into the exported image. It does not verify cryptographic signatures or identify issuers.
-- **Unicode Cleaner**: Removes selected invisible characters, Tag Plane tokens, variation selectors, unusual spaces, and confusables. Optional literal phrase rules clean copy. Findings do not identify a source model or prove a vendor watermark.
-- **Text Scrubber**: Replaces sensitive emails, API keys, Bearer tokens, IP addresses, payment cards, and customer IDs with numbered tokens ([EMAIL_1], [SECRET_1]), and restores the original values in an AI response using a local session key.
+## Tools
+- [Text Scrubber](https://aiscrubber.poorvithmp.com/text-scrubber): replaces API keys, tokens, passwords in config lines, private key blocks, emails, phone numbers, IP addresses, card numbers (Luhn checked) and account IDs with numbered tokens such as [EMAIL_1] and [SECRET_1]. "Restore a reply" puts the real values back into an AI answer using a key kept in the browser.
+- [Watermark Cleaner](https://aiscrubber.poorvithmp.com/watermark-cleaner): removes zero-width characters, Unicode tag characters, variation selectors, unusual spaces and look-alike letters from text copied out of AI chats. It does not prove who or what wrote a text.
+- [Image Cleaner](https://aiscrubber.poorvithmp.com/image-cleaner): shows and removes GPS, EXIF, PNG text and C2PA metadata from JPEG, PNG and WebP images, and burns blur, pixelation or black boxes into screenshots. It does not verify C2PA signatures.
 
-## Technical Guarantee
-Content processing occurs in browser memory or local Node.js CLI processes. The website fetches a public GitHub star count without including user content; fonts are served from the site itself. Session mapping files contain original values and must stay private.
+## Command line and AI editors
+- Scrub a file: `npx aiscrubber scrub app.log --output app.clean.log`
+- Mask and restore: `npx aiscrubber mask prompt.txt --key session.aiscrub.json`, then `npx aiscrubber unmask reply.txt --key session.aiscrub.json`
+- Block secrets at commit time: `npx aiscrubber check --staged` (exit 0 clean, 1 findings, 2 incomplete)
+- Remove image metadata: `npx aiscrubber strip-metadata photo.jpg`
+- MCP server: `npx -y aiscrubber mcp` (Claude Code: `claude mcp add aiscrubber -- npx -y aiscrubber mcp`)
+- [Documentation](https://aiscrubber.poorvithmp.com/docs)
 
-## Developer CLI & MCP
-- Run standalone via NPX: `npx aiscrubber clean-watermarks <file>`, `npx aiscrubber scrub <file>`, `npx aiscrubber mask <prompt> --key <new-key.json>`, `npx aiscrubber unmask <response> --key <key.json>`.
-- MCP server command: `npx -y aiscrubber mcp`.
+## Guides
+- [How to remove API keys and passwords before pasting into ChatGPT](https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/): Hide API keys, tokens, passwords and emails in code or logs before you paste them into ChatGPT, Claude or Gemini. Free, runs in your browser.
+- [Scrub logs before sharing](https://aiscrubber.poorvithmp.com/guides/scrub-logs-before-sharing/): Remove IP addresses, emails, tokens and customer IDs from log files before you attach them to a ticket, a chat or an AI prompt.
+- [Mask and restore AI prompts](https://aiscrubber.poorvithmp.com/guides/mask-and-restore-ai-prompts/): Send an AI a prompt with tokens instead of private values, then put your real names, emails and keys back into its answer. Runs in your browser.
+- [Hide private details in text](https://aiscrubber.poorvithmp.com/guides/hide-private-details-in-text/): Hide emails, phone numbers, card numbers and account IDs in a message or document before you share it. Free, private, no upload.
+- [Is it safe to paste code into ChatGPT, Claude or Gemini?](https://aiscrubber.poorvithmp.com/guides/is-it-safe-to-paste-code-into-ai/): What actually leaks when you paste code into an AI chat, what your company policy probably cares about, and how to share code without the secrets.
+- [How to remove GPS location and EXIF data from a photo](https://aiscrubber.poorvithmp.com/guides/remove-gps-location-from-photos/): See the location, camera and software data hidden in a photo, then save a clean copy without it. JPEG, PNG and WebP. Nothing is uploaded.
+- [How to blur faces, names and keys in a screenshot](https://aiscrubber.poorvithmp.com/guides/blur-private-details-in-screenshots/): Cover faces, names, emails and API keys in a screenshot with blur, pixelation or a black box that cannot be undone. Free, in your browser.
+- [How to remove hidden characters from ChatGPT text](https://aiscrubber.poorvithmp.com/guides/remove-hidden-characters-from-chatgpt-text/): Find and remove zero-width spaces, non-breaking spaces and look-alike letters in text copied from ChatGPT, Claude or Gemini. Free, in your browser.
+- [How to block API keys from being committed with a pre-commit hook](https://aiscrubber.poorvithmp.com/guides/block-secrets-with-a-pre-commit-hook/): Stop keys, tokens and passwords from reaching Git history. Set up npx aiscrubber check --staged with Husky, lint-staged or pre-commit.
+- [How to add a privacy scrubber to Claude Code, Claude Desktop and Cursor](https://aiscrubber.poorvithmp.com/guides/add-a-privacy-scrubber-to-claude-code-and-cursor/): Connect the AIScrubber MCP server so Claude Code, Claude Desktop or Cursor can scrub secrets and personal data from text before it reads it.
 
-## Task guides
-- https://aiscrubber.poorvithmp.com/guides/scrub-logs-before-sharing/
-- https://aiscrubber.poorvithmp.com/guides/mask-and-restore-ai-prompts/
-- https://aiscrubber.poorvithmp.com/guides/hide-private-details-in-text/
+## Facts
+- Price: free. No account and no paid tier.
+- Privacy: text and images are processed in the browser tab or on the local machine. The website's only outside requests are a public GitHub star count and an anonymous visit count. Details: https://aiscrubber.poorvithmp.com/privacy
+- Detection is deterministic pattern matching and checksums, not an AI model. It can miss secrets with no recognizable shape, so output should be reviewed.
+- Source: https://github.com/poorvith-mp/aiscrubber. Package: https://www.npmjs.com/package/aiscrubber
 
-## Creator
-Built by Poorvith M P, student developer.
-Website: https://poorvithmp.com
-GitHub: https://github.com/poorvith-mp/aiscrubber
+## Questions
+### What is AIScrubber?
+A set of small tools that take private details out of text and images before you share them with an AI, a colleague or an issue tracker. It runs in your browser, in your terminal and inside AI editors through MCP.
+
+### Is anything I paste uploaded?
+No. Text, prompts and images are processed in the browser tab. The only outside requests are the public GitHub star count and an anonymous visit count, and neither carries your content.
+
+### How do I remove API keys and passwords before pasting into ChatGPT?
+Paste the text into the Text Scrubber. Keys, tokens, passwords in config lines, emails and IPs are swapped for tokens like [SECRET_1] before you copy it. Paste the safe version into ChatGPT, Claude or Gemini.
+
+### Does it use AI to find secrets?
+No. Detection is pattern matching, checksums such as Luhn and Verhoeff, and file parsing. The same input always gives the same output, in the browser, the CLI and the MCP server.
+
+### Can I get the original values back?
+Yes. The Text Scrubber keeps a private key in your tab, and you can download it. Paste the AI answer into Restore a reply and the tokens turn back into the originals exactly.
+
+### Does the Watermark Cleaner prove a text was written by AI?
+No. It finds and removes hidden characters such as zero-width spaces and tag characters. Finding them does not prove which model or person wrote the text.
+
+### Will it catch every secret?
+No automatic tool can. AIScrubber shows every change for review, lets you add your own words and patterns, and offers rule packs for common formats. Read the output before you share it.
+
+### Can I use it in my terminal or inside Claude Code and Cursor?
+Yes. Run npx aiscrubber scrub app.log in a terminal, block secrets at commit time with npx aiscrubber check --staged, or add the MCP server so Claude Code, Claude Desktop or Cursor can scrub text for you.
+
+### Is AIScrubber free?
+Yes. The website, the CLI and the MCP server are free and open source under the MIT license. There is no account and no paid tier.
+
+### Is it safe to paste API keys or logs into ChatGPT, Claude or Gemini?
+Treat anything you paste into an AI chat as shared with that provider. Run the text through the Text Scrubber first: API keys, tokens, emails, IPs and card numbers become tokens like [SECRET_1], and the real values never leave your tab.
+
+### What does the Text Scrubber find?
+API keys, bearer tokens, private key blocks, emails, IP addresses, card numbers (Luhn checked) and customer, user and order IDs. Rule packs add DevOps, healthcare and Indian ID formats, and you can add your own words and patterns.
+
+### Can I put my real values back into the AI answer?
+Yes. Open Restore a reply, paste the AI answer and the tokens turn back into your original values. The key that makes this possible stays in your browser unless you download it.
+
+### Can I scrub several files at once?
+Yes. Clean files takes up to 20 text, log, Markdown, JSON or CSV files, 5 MB each, and gives you a ZIP of cleaned copies. For bigger files use the CLI: npx aiscrubber scrub app.log.
+
+### Why does text copied from ChatGPT break my code or formatting?
+AI chat text can carry zero-width spaces, non-breaking spaces and look-alike letters you cannot see. They break code, search and diffs. The Watermark Cleaner shows each one and removes it.
+
+### What hidden characters does it remove?
+Zero-width spaces and joiners, Unicode tag characters, variation selectors, unusual spaces such as no-break and narrow spaces, and look-alike letters from other alphabets. You choose the profile: everything, prose, code or hidden characters only.
+
+### Does removing them make text undetectable as AI-written?
+No. The cleaner only removes characters. It does not change wording, and finding hidden characters does not prove which model or person wrote a text.
+
+### How do I remove GPS location from a photo before sharing it?
+Drop the photo into the Image Cleaner. It shows the location and camera details stored inside, and Download clean image saves a copy without them. The photo is processed in your browser and never uploaded.
+
+### Which formats and metadata does it handle?
+JPEG, PNG and WebP. It removes EXIF data such as GPS, camera model and editing software, PNG text chunks and C2PA content credential markers. It does not verify C2PA signatures.
+
+### Can I hide faces, names or keys in a screenshot?
+Yes. Draw boxes over anything private and choose blur, pixelate or black out. The cover is burned into the saved image, so it cannot be removed afterwards.
