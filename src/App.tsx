@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { HomeWorkspace } from './components/HomeWorkspace';
-import { PageLoader } from './components/PageLoader';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { SponsorshipModal } from './components/SponsorshipModal';
@@ -132,7 +131,8 @@ export function App() {
         id="workspace"
         className={currentView === 'home' && !notFound ? 'flex-1 w-full' : 'max-w-6xl mx-auto px-5 sm:px-8 py-8 flex-1 w-full'}
       >
-        <Suspense fallback={<PageLoader text="Loading" />}>
+        {/* No spinner: each page's code is preloaded from its own HTML file, so this blank space lasts a moment at most. */}
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           {notFound && <NotFoundPage onNavigate={switchView} />}
           {!notFound && currentView === 'home' && <HomeWorkspace onSelectTool={switchView} onFeedback={() => setShowFeedback(true)} starCount={starCount} light={light} />}
           {currentView === 'scrub' && <ScrubberWorkspace key={subview ?? 'scrub'} onWorkflowSuccess={handleWorkflowSuccess} initialTab={subview === 'restore' ? 'restore' : 'paste'} />}

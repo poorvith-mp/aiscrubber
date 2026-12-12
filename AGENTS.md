@@ -22,7 +22,7 @@ This file is the single source of repo rules for every agent (Antigravity, Gemin
 
 ## Commandments (breaking one blocks the review)
 
-1. **User content never leaves the machine.** No text, prompt, file, mapping or session key is sent to any server. The only network requests in the browser are Google Fonts, the public GitHub star count and the anonymous visit counter added by the site kit (`edge.poorvithmp.com`, page path and reading time only). None carry user content.
+1. **User content never leaves the machine.** No text, prompt, file, mapping or session key is sent to any server. The only network requests in the browser are the public GitHub star count and the anonymous visit counter added by the site kit (`edge.poorvithmp.com`, page path and reading time only). None carry user content.
 2. **One engine, three surfaces.** Detection and replacement live in `scrubCore.js` / `sessionCore.js` / `rulesCore.js`. Browser, CLI and MCP must give the same output for the same input (`tests/cross-surface.test.ts`). Never fork detection logic into one surface.
 3. **Deterministic, not AI.** Detection is regex, checksums (Luhn, Verhoeff) and binary parsing. Never send content to an LLM to decide what's sensitive.
 4. **Originals are only revealed on purpose.** Scrub output holds counts, never the restoration dictionary. Masking writes a private key only to an explicitly new path and never overwrites. MCP returns or restores originals only with explicit flags (`tests/output-boundaries.test.ts`).

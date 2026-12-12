@@ -10,7 +10,7 @@ AIScrubber is a browser-local privacy toolkit for cleaning sensitive text and im
 - Watermark Cleaner removes selected zero-width characters, Tag Plane tokens, unusual spaces, and confusables. Optional phrase rules clean common AI-style copy patterns.
 - Image Cleaner inspects JPEG, PNG, and WebP images, removes supported EXIF, GPS, PNG text, and C2PA-compatible metadata markers, and permanently burns blur, pixelation, or blackout regions into the exported image.
 
-The browser tools process user content in local memory. The site loads Google Fonts and fetches the repository's public GitHub star count. Neither request includes pasted text, files, mappings, or session keys.
+The browser tools process user content in local memory. The site fetches the repository's public GitHub star count and counts visits anonymously (see the privacy page). Neither request includes pasted text, files, mappings, or session keys.
 
 ## Use the CLI
 

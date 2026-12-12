@@ -8,7 +8,7 @@
 - **Text Scrubber**: Replaces sensitive emails, API keys, Bearer tokens, IP addresses, payment cards, and customer IDs with numbered tokens ([EMAIL_1], [SECRET_1]), and restores the original values in an AI response using a local session key.
 
 ## Technical Guarantee
-Content processing occurs in browser memory or local Node.js CLI processes. The website loads Google Fonts and a public GitHub star count without including user content. Session mapping files contain original values and must stay private.
+Content processing occurs in browser memory or local Node.js CLI processes. The website fetches a public GitHub star count without including user content; fonts are served from the site itself. Session mapping files contain original values and must stay private.
 
 ## Developer CLI & MCP
 - Run standalone via NPX: `npx aiscrubber clean-watermarks <file>`, `npx aiscrubber scrub <file>`, `npx aiscrubber mask <prompt> --key <new-key.json>`, `npx aiscrubber unmask <response> --key <key.json>`.
