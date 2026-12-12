@@ -28,7 +28,16 @@
     "c2pa",
     "exif",
     "security",
-    "cli"
+    "cli",
+    "redact",
+    "redaction",
+    "pii",
+    "secrets",
+    "api-keys",
+    "data-masking",
+    "llm",
+    "exif-remover",
+    "zero-width"
   ],
   "files": [
     "bin",
@@ -55,7 +64,8 @@
     "build": "tsc -p tsconfig.app.json && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "guides": "vite-node scripts/build-guides.ts"
   },
   "dependencies": {
     "exifr": "^7.1.3",

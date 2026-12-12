@@ -6,6 +6,7 @@
     
     <!-- Search and link previews. The app swaps title, description and canonical per page (src/lib/navigation.ts ROUTES). -->
     <title>AIScrubber: Scrub secrets before you paste into AI</title>
+    <meta name="keywords" content="" />
     <meta name="title" content="AIScrubber: Scrub secrets before you paste into AI" />
     <meta name="description" content="Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser." />
     <meta name="author" content="Poorvith M P" />
@@ -29,85 +30,21 @@
     <meta property="og:title" content="AIScrubber: Scrub secrets before you paste into AI" />
     <meta property="og:description" content="Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser." />
     <meta property="og:url" content="https://aiscrubber.poorvithmp.com/" />
-    <meta property="og:image" content="https://aiscrubber.poorvithmp.com/og.png" />
+    <meta property="og:image" content="https://aiscrubber.poorvithmp.com/social/og/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AIScrubber logo with its three tools: Text Scrubber, Watermark Cleaner and Image Cleaner" />
+    <meta property="og:image:alt" content="AIScrubber: scrub secrets before you paste into AI. An email address becomes [EMAIL_1]." />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@poorvith_mp" />
     <meta name="twitter:creator" content="@poorvith_mp" />
     <meta name="twitter:title" content="AIScrubber: Scrub secrets before you paste into AI" />
     <meta name="twitter:description" content="Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser." />
-    <meta name="twitter:image" content="https://aiscrubber.poorvithmp.com/og.png" />
+    <meta name="twitter:image" content="https://aiscrubber.poorvithmp.com/social/x/home.png" />
+    <meta name="twitter:image:alt" content="AIScrubber: scrub secrets before you paste into AI. An email address becomes [EMAIL_1]." />
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "@id": "https://aiscrubber.poorvithmp.com/#app",
-          "name": "AIScrubber",
-          "url": "https://aiscrubber.poorvithmp.com/",
-          "image": "https://aiscrubber.poorvithmp.com/og.png",
-          "applicationCategory": "SecurityApplication",
-          "operatingSystem": "Any modern browser",
-          "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
-          "description": "Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser.",
-          "featureList": [
-            "Text Scrubber: swap API keys, emails, IPs and card numbers for tokens, then restore them in the AI reply",
-            "Watermark Cleaner: remove zero-width characters, Unicode tags, odd spaces and look-alike letters",
-            "Image Cleaner: remove GPS, EXIF and C2PA metadata and cover private areas"
-          ],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "author": { "@id": "https://poorvithmp.com/#person" }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "name": "aiscrubber",
-          "codeRepository": "https://github.com/poorvith-mp/aiscrubber",
-          "programmingLanguage": "TypeScript",
-          "runtimePlatform": "Node.js",
-          "license": "https://opensource.org/licenses/MIT",
-          "author": { "@id": "https://poorvithmp.com/#person" }
-        },
-        {
-          "@type": "Person",
-          "@id": "https://poorvithmp.com/#person",
-          "name": "Poorvith M P",
-          "url": "https://poorvithmp.com",
-          "sameAs": ["https://github.com/poorvith-mp", "https://x.com/poorvith_mp", "https://linkedin.com/in/poorvithmp"]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://aiscrubber.poorvithmp.com/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Does AIScrubber send my text, logs or photos to a server?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. Detection, redaction and image cleanup run in your browser tab. The site only fetches a public GitHub star count and an anonymous visit count, and neither request carries anything you paste or drop." }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I get my real values back after the AI replies?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Text Scrubber swaps each value for a token like [EMAIL_1]. Paste the AI reply into Restore a reply and the real values go back in. The key never leaves your device." }
-            },
-            {
-              "@type": "Question",
-              "name": "Does the Image Cleaner remove C2PA content credentials?",
-              "acceptedAnswer": { "@type": "Answer", "text": "It detects C2PA markers in JPEG and PNG files and removes them along with GPS and EXIF data. It does not verify C2PA signatures or say who made the image." }
-            },
-            {
-              "@type": "Question",
-              "name": "Can the Watermark Cleaner tell if text was written by AI?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. It finds and removes hidden characters, odd spaces and look-alike letters. Those patterns don't prove who or what wrote the text." }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <!-- Structured data is generated from src/lib/seo.ts by scripts/route-pages.ts. -->
+    <script type="application/ld+json">{}</script>
   </head>
   <body class="bg-[var(--bg)] text-[var(--text)] font-sans antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
     <div id="root"></div>

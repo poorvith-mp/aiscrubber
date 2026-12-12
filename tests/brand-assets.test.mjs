@@ -18,7 +18,8 @@ test('AIScrubber ships the approved redaction identity', async () => {
 
 test('every HTML page points the browser at the same icon set', async () => {
   const { readdir } = await import('node:fs/promises');
-  const guides = (await readdir(new URL('../public/guides/', import.meta.url))).map((d) => `../public/guides/${d}/index.html`);
+  const guides = (await readdir(new URL('../public/guides/', import.meta.url), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => `../public/guides/${d.name}/index.html`);
+  guides.push('../public/guides/index.html');
   for (const page of ['../index.html', ...guides]) {
     const html = (await readFile(new URL(page, import.meta.url))).toString();
     expect(html, page).toContain('href="/favicon.ico?v=3"');

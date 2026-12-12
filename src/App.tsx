@@ -14,6 +14,7 @@ const DocsWorkspace = lazy(() => import('./components/DocsWorkspace').then(({ Do
 const LegalWorkspace = lazy(() => import('./components/LegalWorkspace').then(({ LegalWorkspace }) => ({ default: LegalWorkspace })));
 const ImageWorkspace = lazy(() => import('./components/ImageWorkspace').then(({ ImageWorkspace }) => ({ default: ImageWorkspace })));
 const ScrubberWorkspace = lazy(() => import('./components/ScrubberWorkspace').then(({ ScrubberWorkspace }) => ({ default: ScrubberWorkspace })));
+const ToolFaq = lazy(() => import('./components/ToolFaq').then(({ ToolFaq }) => ({ default: ToolFaq })));
 const WatermarkWorkspace = lazy(() => import('./components/WatermarkWorkspace').then(({ WatermarkWorkspace }) => ({ default: WatermarkWorkspace })));
 
 // Read the address once, before anything renders: old `/#scrub` links and stray paths get their real
@@ -141,6 +142,9 @@ export function App() {
           {currentView === 'docs' && <DocsWorkspace />}
           {currentView === 'legal' && <LegalWorkspace />}
           {currentView === 'about' && <AboutWorkspace />}
+          {!notFound && (currentView === 'scrub' || currentView === 'watermark' || currentView === 'images') && (
+            <Suspense fallback={null}><ToolFaq tool={currentView} /></Suspense>
+          )}
         </Suspense>
       </main>
 

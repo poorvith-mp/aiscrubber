@@ -39,7 +39,7 @@ export function SiteFooter({ onNavigate, onFeedback }: SiteFooterProps) {
             <h2 className="footer-heading">Developers</h2>
             <ul>
               <li><a href={pathFor('docs')} onClick={go('docs')} className="footer-link">Documentation</a></li>
-              <li><a href={pathFor('docs')} onClick={go('docs')} className="footer-link">CLI and MCP</a></li>
+              <li><a href="/guides/" className="footer-link">Guides</a></li>
               <li><a href="https://www.npmjs.com/package/aiscrubber" target="_blank" rel="noreferrer" className="footer-link">npm package</a></li>
               <li><a href="https://github.com/poorvith-mp/aiscrubber" target="_blank" rel="noreferrer" className="footer-link">Source code</a></li>
             </ul>

@@ -114,7 +114,11 @@ export const HOME_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Is anything I paste uploaded?',
-    a: 'No. Text, prompts and images are processed in the browser tab. The only outside requests are fonts, the public GitHub star count and an anonymous visit count, and none of them carry your content.',
+    a: 'No. Text, prompts and images are processed in the browser tab. The only outside requests are the public GitHub star count and an anonymous visit count, and neither carries your content.',
+  },
+  {
+    q: 'How do I remove API keys and passwords before pasting into ChatGPT?',
+    a: 'Paste the text into the Text Scrubber. Keys, tokens, passwords in config lines, emails and IPs are swapped for tokens like [SECRET_1] before you copy it. Paste the safe version into ChatGPT, Claude or Gemini.',
   },
   {
     q: 'Does it use AI to find secrets?',
@@ -131,5 +135,13 @@ export const HOME_FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'Will it catch every secret?',
     a: 'No automatic tool can. AIScrubber shows every change for review, lets you add your own words and patterns, and offers rule packs for common formats. Read the output before you share it.',
+  },
+  {
+    q: 'Can I use it in my terminal or inside Claude Code and Cursor?',
+    a: 'Yes. Run npx aiscrubber scrub app.log in a terminal, block secrets at commit time with npx aiscrubber check --staged, or add the MCP server so Claude Code, Claude Desktop or Cursor can scrub text for you.',
+  },
+  {
+    q: 'Is AIScrubber free?',
+    a: 'Yes. The website, the CLI and the MCP server are free and open source under the MIT license. There is no account and no paid tier.',
   },
 ];

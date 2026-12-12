@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Remove API keys and passwords before pasting into ChatGPT | AIScrubber</title>
+<meta name="description" content="Hide API keys, tokens, passwords and emails in code or logs before you paste them into ChatGPT, Claude or Gemini. Free, runs in your browser." />
+<link rel="canonical" href="https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/" />
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111016" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/guides/guide.css" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AIScrubber" />
+<meta property="og:title" content="Remove API keys and passwords before pasting into ChatGPT | AIScrubber" />
+<meta property="og:description" content="Hide API keys, tokens, passwords and emails in code or logs before you paste them into ChatGPT, Claude or Gemini. Free, runs in your browser." />
+<meta property="og:url" content="https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/" />
+<meta property="og:image" content="https://aiscrubber.poorvithmp.com/social/og/home.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Text Scrubber: hide personal details before you share. An email address becomes [EMAIL_1]." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@poorvith_mp" />
+<meta name="twitter:title" content="Remove API keys and passwords before pasting into ChatGPT | AIScrubber" />
+<meta name="twitter:description" content="Hide API keys, tokens, passwords and emails in code or logs before you paste them into ChatGPT, Claude or Gemini. Free, runs in your browser." />
+<meta name="twitter:image" content="https://aiscrubber.poorvithmp.com/social/x/home.png" />
+<meta name="twitter:image:alt" content="Text Scrubber: hide personal details before you share. An email address becomes [EMAIL_1]." />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/#article","headline":"How to remove API keys and passwords before pasting into ChatGPT","description":"Hide API keys, tokens, passwords and emails in code or logs before you paste them into ChatGPT, Claude or Gemini. Free, runs in your browser.","url":"https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/","image":"https://aiscrubber.poorvithmp.com/social/og/home.png","dateModified":"2026-12-13","inLanguage":"en","author":{"@type":"Person","@id":"https://poorvithmp.com/#person","name":"Poorvith M P","url":"https://poorvithmp.com"},"publisher":{"@type":"Person","@id":"https://poorvithmp.com/#person","name":"Poorvith M P","url":"https://poorvithmp.com"},"isPartOf":{"@type":"WebSite","@id":"https://aiscrubber.poorvithmp.com/#website","name":"AIScrubber","url":"https://aiscrubber.poorvithmp.com/"},"about":{"@id":"https://aiscrubber.poorvithmp.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIScrubber","item":"https://aiscrubber.poorvithmp.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aiscrubber.poorvithmp.com/guides/"},{"@type":"ListItem","position":3,"name":"Remove API keys and passwords before pasting into ChatGPT","item":"https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/"}]},{"@type":"FAQPage","@id":"https://aiscrubber.poorvithmp.com/guides/remove-api-keys-before-pasting-into-chatgpt/#faq","mainEntity":[{"@type":"Question","name":"Does ChatGPT store what I paste?","acceptedAnswer":{"@type":"Answer","text":"Chats are stored by the provider and, depending on your settings and plan, may be used for training or reviewed. Assume anything you paste is shared."}},{"@type":"Question","name":"Does AIScrubber upload my code to check it?","acceptedAnswer":{"@type":"Answer","text":"No. The Text Scrubber runs in your browser tab, and the code is open source, so you can check that nothing you paste is sent anywhere."}}]}]}</script>
+</head>
+<body>
+<header class="g-head">
+  <a class="g-brand" href="/"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1d1c24"/><path d="M24 17h-8v30h8M40 17h8v30h-8" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="28.5" width="20" height="7" rx="2" fill="#8f88f2"/></svg><span>AIScrubber</span></a>
+  <nav aria-label="Main"><a href="/guides/">Guides</a><a href="/docs">Docs</a><a class="g-btn is-sm" href="/text-scrubber?demo=incident-log">Open the Text Scrubber</a></nav>
+</header>
+<main class="g-main">
+<nav class="g-crumbs" aria-label="Breadcrumb"><a href="/">AIScrubber</a> / <a href="/guides/">Guides</a></nav>
+<article>
+<p class="g-tool">Text Scrubber</p>
+<h1>How to remove API keys and passwords before pasting into ChatGPT</h1>
+<p class="g-lede">Pasting a stack trace or a config file into an AI chat is the fastest way to get help, and the easiest way to leak a live key. Anything you paste is stored by the provider and may be read by people reviewing chats. Swap the secrets out first, then paste.</p>
+<p><a class="g-btn" href="/text-scrubber?demo=incident-log">Open the Text Scrubber</a> <span class="g-note">Free. Nothing is uploaded.</span></p>
+<h2>Steps</h2>
+<ol class="g-steps"><li><strong>Paste the text into the Text Scrubber</strong><span>Code, logs, .env files, error messages. Pick Developer logs for technical text. Nothing is uploaded: detection runs in your browser tab.</span></li><li><strong>Check what was found</strong><span>API keys, bearer tokens, JWTs, private key blocks, passwords in config lines, emails and IPs are highlighted and swapped for tokens like [SECRET_1]. Add your own words if something was missed.</span></li><li><strong>Copy the safe version into the AI chat</strong><span>The AI still sees the shape of your problem, just not the secret. If you need the real values in the answer, use Restore a reply afterwards.</span></li></ol>
+<h2>Example</h2><figure class="g-example"><figcaption>A config line before and after</figcaption><div><p>Before</p><pre>OPENAI_API_KEY=sk-proj-4f9a...redacted-demo
+DB_PASS=hunter2-prod</pre></div><div><p>After</p><pre>OPENAI_API_KEY=[SECRET_1]
+DB_PASS=[SECRET_2]</pre></div></figure>
+<h2>Same thing in your terminal</h2><pre class="g-code"><code>npx aiscrubber scrub ./error.log --output ./error.clean.log</code></pre>
+<h2>If a key already went into a chat</h2><p>Scrubbing afterwards does not help. Rotate the key with the provider (OpenAI, AWS, GitHub, Stripe and so on), then delete the chat. Deleting alone is not enough because the key may already be logged.</p>
+<h2>Limitations</h2>
+<p>Detection is pattern matching. A secret with no recognizable shape, such as a plain word used as a password with no &quot;password=&quot; before it, can slip through. Read the output before you paste it, or add the value as a word to hide.</p>
+<section aria-labelledby="faq"><h2 id="faq">Questions</h2><details><summary>Does ChatGPT store what I paste?</summary><p>Chats are stored by the provider and, depending on your settings and plan, may be used for training or reviewed. Assume anything you paste is shared.</p></details><details><summary>Does AIScrubber upload my code to check it?</summary><p>No. The Text Scrubber runs in your browser tab, and the code is open source, so you can check that nothing you paste is sent anywhere.</p></details></section>
+<aside class="g-cta"><h2>Text Scrubber</h2><p>Runs in your browser. No account, no upload.</p><a class="g-btn" href="/text-scrubber?demo=incident-log">Open the Text Scrubber</a></aside>
+<p class="g-updated">Written by <a href="https://poorvithmp.com">Poorvith M P</a>, who builds AIScrubber. Updated <time datetime="2026-12-13">2026-12-13</time>.</p>
+</article>
+<section class="g-related" aria-labelledby="related"><h2 id="related">Related guides</h2><ul><li><a href="/guides/scrub-logs-before-sharing/">Scrub logs before sharing</a></li><li><a href="/guides/mask-and-restore-ai-prompts/">Mask and restore AI prompts</a></li><li><a href="/guides/hide-private-details-in-text/">Hide private details in text</a></li><li><a href="/guides/is-it-safe-to-paste-code-into-ai/">Is it safe to paste code into ChatGPT, Claude or Gemini?</a></li></ul></section>
+</main>
+<footer class="g-foot">
+  <nav aria-label="Tools"><a href="/text-scrubber">Text Scrubber</a><a href="/watermark-cleaner">Watermark Cleaner</a><a href="/image-cleaner">Image Cleaner</a><a href="/docs">Docs</a><a href="/guides/">Guides</a><a href="/privacy">Privacy</a><a href="https://github.com/poorvith-mp/aiscrubber">GitHub</a></nav>
+  <p>AIScrubber is free and open source (MIT), built by <a href="https://poorvithmp.com">Poorvith M P</a>. Everything runs on your device.</p>
+</footer>
+</body>
+</html>
