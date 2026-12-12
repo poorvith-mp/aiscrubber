@@ -1,5 +1,5 @@
 /**
- * AIScrubber — AI Text & Claude Watermark Removal Engine
+ * AIScrubber: AI Text & Claude Watermark Removal Engine
  * Inspired by guillaumemeyer/watermarks-remover & Anthropic provenance disclosures.
  * 100% Client-Side / Zero-Telemetry
  */

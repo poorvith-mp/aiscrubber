@@ -32,11 +32,11 @@
 - Lives in: `src/lib/watermark.ts`, `WatermarkWorkspace.tsx`; MCP `clean_ai_watermarks`.
 - Not: proof of which model wrote the text.
 
-**Metadata Desk.** Inspect and strip EXIF, GPS, PNG text and C2PA markers from JPEG, PNG, WebP.
-- Lives in: `src/lib/metadata.ts`, `MetadataWorkspace.tsx`.
+**Image Cleaner.** One browser tool for images: inspect and strip EXIF, GPS, PNG text and C2PA markers from JPEG, PNG, WebP, and burn blur, pixelation or blackout regions into the exported copy. Replaced the Metadata Desk and Media Redactor in December 2026.
+- Lives in: `src/lib/metadata.ts`, `src/lib/mediaRedact.ts`, `ImageWorkspace.tsx`.
 
-**Media redaction.** Burn blur, pixelation or blackout regions into an exported image.
-- Lives in: `src/lib/mediaRedact.ts`, `MediaRedactorWorkspace.tsx`.
+**Restore a reply.** The Text Scrubber tab that puts original values back into an AI answer using the session key. Replaced the Prompt Masker in December 2026; CLI `mask` / `unmask` are unchanged.
+- Lives in: `RestorePanel.tsx`, `src/lib/sessionCore.js`.
 
 **Text job / batch.** A long or multi-file text run, done in a worker with a deadline.
 - Lives in: `src/lib/textJob.ts`, `textBatch.ts`, `src/workers/text.worker.ts`, `bin/lib/runTextJob.js`, `textWorker.js`.

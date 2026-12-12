@@ -1,5 +1,5 @@
 /**
- * AIScrubber Metadata Desk — EXIF / IPTC / XMP / C2PA Provenance Engine
+ * AIScrubber Metadata Desk: EXIF / IPTC / XMP / C2PA Provenance Engine
  * 100% Client-Side / Zero-Telemetry
  */
 

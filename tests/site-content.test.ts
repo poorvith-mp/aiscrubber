@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
+import { ROUTES } from '../src/lib/navigation';
 import { _resetSiteText, siteList, siteText } from '../src/lib/siteText';
 
 const root = path.resolve(__dirname, '..');
@@ -9,7 +10,7 @@ const schema = JSON.parse(fs.readFileSync(path.join(root, 'public', '_kit', 'con
 const fields: Array<{ key: string; type: string; default: string; itemFields?: Array<{ key: string }> }> = schema.groups.flatMap((g: { fields: unknown[] }) => g.fields);
 const byKey = new Map(fields.map((f) => [f.key, f]));
 
-const SOURCES = ['src/App.tsx', 'src/components/HomeWorkspace.tsx', 'src/components/AboutWorkspace.tsx', 'src/components/LegalWorkspace.tsx', 'src/components/DocsWorkspace.tsx'];
+const SOURCES = ['src/App.tsx', 'src/components/SiteFooter.tsx', 'src/components/HomeWorkspace.tsx', 'src/components/AboutWorkspace.tsx', 'src/components/LegalWorkspace.tsx', 'src/components/DocsWorkspace.tsx'];
 const TEXT_CALL = /siteText\(\s*'([^']+)',\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")\s*,?\s*\)/g;
 const LIST_CALL = /siteList\(\s*'([^']+)',\s*([A-Z_]+)\s*\)/g;
 
@@ -71,6 +72,13 @@ describe('content schema', () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     expect(html).toContain(`<title>${byKey.get('page:/:title')!.default}</title>`);
     expect(html).toContain(`<meta name="description" content="${byKey.get('page:/:description')!.default}" />`);
+  });
+
+  test('every page address has editable title and description defaults that match the app', () => {
+    for (const { path: page, title, description } of Object.values(ROUTES)) {
+      expect(byKey.get(`page:${page}:title`)?.default, page).toBe(title);
+      expect(byKey.get(`page:${page}:description`)?.default, page).toBe(description);
+    }
   });
 });
 

@@ -1,3 +1,4 @@
+import { Download, FileText, Trash2, UploadCloud } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { AiscrubConfig } from '../lib/rulesConfig';
 import type { CoreScrubResult, ReviewDecision } from '../lib/scrubCore.js';
@@ -96,37 +97,69 @@ export function TextBatchPanel({ config, onWorkflowSuccess }: {
     } catch { setError('Could not build the local ZIP archive.'); }
   }
 
-  return <section aria-label="Local text batch" className="my-6 rounded-xl border border-[var(--line)] p-4"
-    onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); void processFiles(Array.from(event.dataTransfer.files)); }}>
-    <h3 className="font-bold">Clean text files locally</h3>
-    <p className="text-xs text-[var(--muted)] my-2">Choose or drop TXT, MD, LOG, JSON, or CSV files. Maximum 20 files, 5 MiB each, 20 MiB total. Files run one at a time; ZIP includes only completed reviewed output, never keys or original filenames.</p>
-    <label className="text-sm">Text files <input aria-label="Text batch files" type="file" multiple accept=".txt,.md,.log,.json,.csv" onChange={(event) => {
-      const files = Array.from(event.currentTarget.files || []); event.currentTarget.value = ''; void processFiles(files);
-    }} /></label>
-    <div role="status" aria-live="polite" className="text-sm my-2">{error || (busy ? 'Processing text batch…' : rows.length ? `${rows.filter((row) => row.status === 'complete').length} of ${rows.length} files completed.` : '')}</div>
-    {busy && <button type="button" className="btn-secondary text-xs" onClick={cancel}>Cancel batch</button>}
-    <ul className="space-y-2 my-3">{rows.map((row) => <li key={row.id} className="border border-[var(--line)] p-2 rounded">
-      <span className="text-xs">File {row.id + 1}: {row.name} — {row.status}{row.error ? `: ${row.error}` : ''}</span>
-      {row.result && <details className="text-xs my-2"><summary>Review cleaned file {row.id + 1}</summary>
-        <textarea aria-label={`Cleaned file ${row.id + 1}`} className="editor-textarea" readOnly value={row.result.text} />
-        <button type="button" disabled={busy} className="btn-secondary text-xs" onClick={() => {
-          downloadBlob(new Blob([row.result!.text], { type: 'text/plain;charset=utf-8' }), `${String(row.id + 1).padStart(2, '0')}.cleaned.txt`);
-          if (row.result!.totalRedactions > 0) onWorkflowSuccess('text-download');
-        }}>Download cleaned file {row.id + 1}</button>
-        {row.result.acceptedMatches.slice(0, 100).map((match) => <div key={`${match.start}-${match.end}`} className="flex gap-2 my-1">
-          <code>{match.token} at {match.start + 1}</code>
-          <button type="button" disabled={busy} className="btn-secondary text-xs" onClick={() => void review(row, { start: match.start, end: match.end, action: 'keep' })}>Keep original occurrence</button>
-        </div>)}
-        <label>Source selection (private)<textarea aria-label={`Private source file ${row.id + 1}`} className="editor-textarea" readOnly value={row.source} /></label>
-        <button type="button" disabled={busy} className="btn-secondary text-xs" onClick={(event) => {
+  const [over, setOver] = useState(false);
+  const completed = rows.filter((row) => row.status === 'complete').length;
+  return <section aria-label="Local text batch" className="flex flex-col gap-4">
+    <label
+      className={`dropzone ${over ? 'is-over' : ''}`}
+      onDragOver={(event) => { event.preventDefault(); setOver(true); }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(event) => { event.preventDefault(); setOver(false); void processFiles(Array.from(event.dataTransfer.files)); }}
+    >
+      <span className="tool-tile"><UploadCloud size={34} strokeWidth={1.75} /></span>
+      <h3>Drop text files here, or choose them</h3>
+      <p>TXT, MD, LOG, JSON or CSV. Up to 20 files, 5 MiB each, 20 MiB in total. Files are cleaned one at a time with your current settings. The ZIP holds only the cleaned text, never keys or original file names.</p>
+      <span className="pill pill-ink mt-2">Choose files</span>
+      <input aria-label="Text batch files" type="file" multiple accept=".txt,.md,.log,.json,.csv" className="sr-only" onChange={(event) => {
+        const files = Array.from(event.currentTarget.files || []); event.currentTarget.value = ''; void processFiles(files);
+      }} />
+    </label>
+
+    <div role="status" aria-live="polite" className="text-sm text-[var(--muted)]">{error || (busy ? 'Cleaning files…' : rows.length ? `${completed} of ${rows.length} files cleaned.` : '')}</div>
+
+    {rows.length > 0 && <ul className="batch-list">{rows.map((row) => <li key={row.id} className="batch-row">
+      <div>
+        <span className="product-tile"><FileText size={16} /></span>
+        <span className="min-w-0">
+          <span className="block font-semibold text-sm truncate">{row.name}</span>
+          {row.error && <span className="block text-xs text-[var(--danger)]">{row.error}</span>}
+          {row.result && <span className="block text-xs text-[var(--muted)]">{row.result.totalRedactions} values hidden</span>}
+        </span>
+        <span className={`batch-state is-${row.status}`}>{row.status}</span>
+      </div>
+      {row.result && <details>
+        <summary>Review cleaned file {row.id + 1}</summary>
+        <textarea aria-label={`Cleaned file ${row.id + 1}`} className="editor-textarea mt-3 rounded-xl" readOnly value={row.result.text} />
+        <div className="flex flex-wrap gap-2 my-3">
+          <button type="button" disabled={busy} className="pill pill-outline pill-sm" onClick={() => {
+            downloadBlob(new Blob([row.result!.text], { type: 'text/plain;charset=utf-8' }), `${String(row.id + 1).padStart(2, '0')}.cleaned.txt`);
+            if (row.result!.totalRedactions > 0) onWorkflowSuccess('text-download');
+          }}><Download size={14} /> Download cleaned file {row.id + 1}</button>
+          {!!row.decisions.length && <button type="button" disabled={busy} className="pill pill-outline pill-sm" onClick={() => void review(row, null)}>Reset file review</button>}
+        </div>
+        {row.result.acceptedMatches.length > 0 && <ul className="review-list">{row.result.acceptedMatches.slice(0, 100).map((match) => <li key={`${match.start}-${match.end}`}>
+          <code className="review-token">{match.token}</code>
+          <span className="review-meta mr-auto">position {match.start + 1}</span>
+          <button type="button" disabled={busy} className="pill pill-outline pill-sm" onClick={() => void review(row, { start: match.start, end: match.end, action: 'keep' })}>Keep original</button>
+        </li>)}</ul>}
+        <label className="block mt-4 text-sm font-semibold">Original text (private). Select something to hide it.
+          <textarea aria-label={`Private source file ${row.id + 1}`} className="editor-textarea mt-2 rounded-xl" readOnly value={row.source} />
+        </label>
+        <button type="button" disabled={busy} className="pill pill-soft pill-sm mt-2" onClick={(event) => {
           const textarea = event.currentTarget.previousElementSibling?.querySelector('textarea');
           if (textarea && textarea.selectionEnd > textarea.selectionStart) void review(row, { start: textarea.selectionStart, end: textarea.selectionEnd, action: 'hide' });
         }}>Hide selected text in this file</button>
-        {row.decisions.some(({ action }) => action === 'keep') && <p role="alert">Kept originals will be included in the ZIP.</p>}
-        {!!row.decisions.length && <button type="button" disabled={busy} className="btn-secondary text-xs" onClick={() => void review(row, null)}>Reset file review</button>}
+        {row.decisions.some(({ action }) => action === 'keep') && <p role="alert" className="text-sm text-[var(--warn)] mt-2">Kept originals will be included in the ZIP.</p>}
       </details>}
-    </li>)}</ul>
-    <button type="button" className="btn-secondary text-xs" disabled={busy || !rows.some((row) => row.status === 'complete')} onClick={() => void download()}>Download cleaned ZIP</button>
-    <button type="button" className="btn-secondary text-xs ml-2" onClick={() => { cancel(); setRows([]); setError(''); }}>Clear batch</button>
+    </li>)}</ul>}
+
+    {rows.length > 0 && <div className="action-bar">
+      <p className="action-note">{completed} of {rows.length} files ready</p>
+      <div className="action-buttons">
+        {busy && <button type="button" className="pill pill-outline" onClick={cancel}>Cancel</button>}
+        <button type="button" className="pill pill-outline" onClick={() => { cancel(); setRows([]); setError(''); }}><Trash2 size={16} /> Clear</button>
+        <button type="button" className="pill pill-ink" disabled={busy || !rows.some((row) => row.status === 'complete')} onClick={() => void download()}><Download size={16} /> Download ZIP</button>
+      </div>
+    </div>}
   </section>;
 }

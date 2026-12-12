@@ -1,382 +1,411 @@
 import {
-  ArrowRight,
-  Bot,
+  BookOpen,
   Check,
-  CheckCircle2,
   ChevronRight,
   Copy,
-  FileCode2,
-  FileSpreadsheet,
-  ImageIcon,
-  Lock,
-  RefreshCw,
-  Shield,
+  FileLock2,
+  GitCommitHorizontal,
+  Plus,
+  Repeat2,
+  ScanSearch,
+  Scale,
   ShieldCheck,
-  Sparkles,
-  Zap,
+  Terminal,
+  Timer,
+  Workflow,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import type { ToolView } from '../lib/navigation';
-import { scrubBuiltIns } from '../lib/scrubCore.js';
-import { DEMO_SCENARIOS } from '../lib/demoScenarios';
-import { siteList, siteText } from '../lib/siteText';
+import { useEffect, useRef, useState } from 'react';
+import {
+  HOME_DETECTOR_COUNT,
+  HOME_FAQS,
+  HOME_HERO_CTA,
+  HOME_PACKS,
+  HOME_TASKS,
+} from '../lib/landing';
+import { isPlainClick, NAV_ITEMS, pathFor, type ToolView } from '../lib/navigation';
+import { siteText } from '../lib/siteText';
+import { BrandLogo, GithubIcon } from './Brand';
+import { PRODUCT_ICONS } from './SiteHeader';
 
 interface HomeWorkspaceProps {
   onSelectTool: (tool: ToolView) => void;
+  onFeedback: () => void;
+  starCount: number | null;
+  light: boolean;
 }
 
-export const HOME_PHRASES = [
-  { text: 'Removing Invisible Unicode & Copy Artifacts' },
-  { text: 'Masking API Keys & Secrets for LLMs' },
-  { text: 'Stripping C2PA Manifests & EXIF GPS Coordinates' },
-  { text: 'Scrubbing PII & Bearer Tokens in Incident Logs' },
-  { text: 'Redacting Sensitive Details in Screenshots' },
+const QUICK_COMMAND = 'npx aiscrubber scrub ./app.log';
+
+function toolLabel(view: ToolView): string {
+  return NAV_ITEMS.find(({ id }) => id === view)?.label ?? view;
+}
+
+function useCopy() {
+  const [copied, setCopied] = useState(false);
+  const copy = async (text: string) => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  };
+  return { copied, copy };
+}
+
+/* Hero devices: the real Text Scrubber on the laptop and Image Cleaner on the phone.
+   The screens are captured from the app by scripts/hero-screens.mjs; re-run it when the tools change.
+   Only the current theme's pair is loaded. */
+function HeroDevices({ light }: { light: boolean }) {
+  const theme = light ? 'light' : 'dark';
+  return (
+    <div className="devices" aria-hidden="true">
+      <div className="laptop">
+        <div className="laptop-lid">
+          <span className="laptop-cam" />
+          <div className="laptop-screen">
+            <div className="browser-bar">
+              <span className="dots"><i /><i /><i /></span>
+              <span className="browser-url">aiscrubber.poorvithmp.com/text-scrubber</span>
+            </div>
+            <img src={`/hero/laptop-${theme}.webp`} alt="" width={1472} height={859} fetchPriority="high" decoding="async" />
+          </div>
+        </div>
+        <div className="laptop-base"><span /></div>
+      </div>
+      <div className="phone">
+        <span className="phone-island" />
+        <div className="phone-screen">
+          <div className="phone-status">
+            <span>9:41</span>
+            <span className="phone-status-icons"><i className="signal" /><i className="battery" /></span>
+          </div>
+          <img src={`/hero/phone-${theme}.webp`} alt="" width={780} height={1574} decoding="async" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Isometric rule blocks, drawn from the brand mark ------------------- */
+
+function IsoStack({ layers, x }: { layers: number; x: number }) {
+  const a = 92;
+  const b = 46;
+  const h = 46;
+  const base = 262;
+  const topY = base - layers * h - 2 * b;
+  return (
+    <g className="iso-stack">
+      {Array.from({ length: layers }, (_, i) => {
+        const y = base - (i + 1) * h - 2 * b;
+        return (
+          <g key={i} className="iso-layer" style={{ '--i': i + layers } as React.CSSProperties}>
+            <polygon points={`${x - a},${y + b} ${x},${y + 2 * b} ${x},${y + 2 * b + h} ${x - a},${y + b + h}`} fill="url(#iso-left)" stroke="#c9c4fb" strokeWidth="0.75" />
+            <polygon points={`${x},${y + 2 * b} ${x + a},${y + b} ${x + a},${y + b + h} ${x},${y + 2 * b + h}`} fill="url(#iso-right)" stroke="#a7a0f6" strokeWidth="0.75" />
+          </g>
+        );
+      })}
+      <g className="iso-layer iso-cap" style={{ '--i': layers * 2 } as React.CSSProperties}>
+      <polygon points={`${x},${topY} ${x + a},${topY + b} ${x},${topY + 2 * b} ${x - a},${topY + b}`} fill="url(#iso-top)" />
+      <g transform={`matrix(${a / 64} ${b / 64} ${-a / 64} ${b / 64} ${x} ${topY})`}>
+        <path d="M27 18h-9v28h9M37 18h9v28h-9" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="24" y="29" width="16" height="6" rx="1.5" fill="#fff" />
+      </g>
+      </g>
+    </g>
+  );
+}
+
+function RuleBlocks() {
+  return (
+    <svg viewBox="0 0 760 270" data-reveal className="rule-blocks w-full max-w-3xl mx-auto" role="img" aria-label="Three stacks of rule blocks, one, two and three high">
+      <defs>
+        <linearGradient id="iso-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7d74ec" />
+          <stop offset="1" stopColor="#a39cf7" />
+        </linearGradient>
+        <linearGradient id="iso-left" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a8a2f8" />
+          <stop offset="1" stopColor="#c3befb" />
+        </linearGradient>
+        <linearGradient id="iso-right" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8b84f2" />
+          <stop offset="1" stopColor="#ada7f9" />
+        </linearGradient>
+      </defs>
+      <IsoStack layers={1} x={150} />
+      <IsoStack layers={2} x={380} />
+      <IsoStack layers={3} x={610} />
+    </svg>
+  );
+}
+
+/* Page --------------------------------------------------------------- */
+
+const TERMINAL_LINES: React.ReactNode[] = [
+  <><span className="t-prompt">$</span> npx aiscrubber inspect app.log</>,
+  <span className="t-dim">Inspection Report: app.log</span>,
+  <span className="t-dim">Size: 129 bytes | Threats Discovered: 3</span>,
+  '',
+  <>{'  '}<span className="t-bad">✖</span> Email addresses exposed (1 instance)</>,
+  <>{'  '}<span className="t-bad">✖</span> IP addresses exposed (1 instance)</>,
+  <>{'  '}<span className="t-bad">✖</span> API keys and tokens exposed (1 instance)</>,
+  '',
+  <><span className="t-prompt">$</span> npx aiscrubber scrub app.log</>,
+  <>ERROR checkout failed for <span className="t-token">[EMAIL_1]</span> from <span className="t-token">[IP_1]</span></>,
+  <>Authorization: <span className="t-token">[SECRET_1]</span></>,
 ];
 
-export const HOME_GUARANTEES = [
-  { text: 'Processing Stays Local' },
-  { text: '100% In-Browser Memory' },
-  { text: 'Open Source MIT' },
-];
-
-export const HOME_STATS = [
-  { value: 'Local', label: 'Content Processing' },
-  { value: '100%', label: 'In-Browser Memory' },
-  { value: '5', label: 'Dedicated Engines' },
-  { value: '< 500 ms', label: '100 KB Scrub Target' },
-];
-
-export function HomeWorkspace({ onSelectTool }: HomeWorkspaceProps) {
-  const phrases = siteList('home.hero.badges', HOME_PHRASES).map((p) => p.text);
-  const guarantees = siteList('home.hero.guarantees', HOME_GUARANTEES);
-  const stats = siteList('home.stats', HOME_STATS);
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isScrubbedDemo, setIsScrubbedDemo] = useState(true);
-  const [copiedDemo, setCopiedDemo] = useState(false);
-
-  // Cycle security statements every 3.5s
+/** Adds `is-in` to every [data-reveal] element once it scrolls into view. */
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const timer = setInterval(() => {
-      setPhraseIndex((prev) => (prev + 1) % phrases.length);
-    }, 3500);
-    return () => clearInterval(timer);
-  }, [phrases.length]);
+    const root = ref.current;
+    if (!root) return;
+    const targets = root.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    root.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); observer.unobserve(entry.target); }
+      }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}
 
-  const demoRawText = `// Production Incident Crash Dump
-Host: 192.168.1.144 | Environment: AWS_PROD
-Database URL: postgresql://admin_user:P@ssw0rd9988@db.internal.acme.corp:5432/main_db
-Auth Header: Bearer sk-live-998811223344556677889900aabbccdd
-Contact Customer: alex.rivas@acme.corp (Card: 4532-8899-1122-3344)`;
+const PRIVACY_CARDS = [
+  { icon: FileLock2, value: '0 uploads', body: 'What you paste stays in the browser tab.' },
+  { icon: ScanSearch, value: `${HOME_DETECTOR_COUNT} detectors`, body: 'Keys, emails, cards, IPs, IDs and more.' },
+  { icon: Workflow, value: 'No AI model', body: 'Patterns, checksums and file parsing only.' },
+  { icon: Repeat2, value: 'Exact restores', body: 'Paste the AI reply back and your values return exactly.' },
+  { icon: Timer, value: 'Time limits', body: 'A runaway pattern is stopped, not left hanging.' },
+  { icon: Scale, value: 'MIT licensed', body: 'Free, open source and yours to audit.' },
+];
 
-  const demoScrubbedText = scrubBuiltIns(demoRawText).text;
+export function HomeWorkspace({ onSelectTool, onFeedback, starCount, light }: HomeWorkspaceProps) {
+  const quick = useCopy();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const landingRef = useReveal();
+
+  const go = (view: ToolView) => (event: React.MouseEvent) => {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    onSelectTool(view);
+  };
 
   return (
-    <div className="space-y-16 py-4 sm:py-8">
-      {/* HERO SECTION */}
-      <section className="text-center space-y-8 max-w-4xl mx-auto px-4">
-        {/* Dynamic AI Thinking Orb with Signature Bracket Logo */}
-        <div className="relative flex items-center justify-center mx-auto mb-2 w-28 h-28 sm:w-36 sm:h-36">
-          {/* Outer Pulsing Aura */}
-          <div className="absolute inset-0 rounded-full bg-[var(--accent)] opacity-20 blur-2xl animate-pulse" />
+    <div className="landing" ref={landingRef}>
+      {/* Hero */}
+      <section className="panel panel-hero">
+        <div className="hero-copy">
+          <p className="app-badge"><BrandLogo className="w-16 h-16" /> AIScrubber Web</p>
+          <h1 className="display-1">{siteText('home.hero.title', 'Paste without leaking')}</h1>
+          <p className="lede">
+            {siteText('home.hero.intro', 'Hide API keys, emails and personal details before your text reaches an AI. Everything runs in your browser.')}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href={pathFor(HOME_HERO_CTA.primary)} onClick={go(HOME_HERO_CTA.primary)} className="pill pill-lav pill-lg">
+              {siteText('home.hero.ctaPrimary', 'Start scrubbing')}
+            </a>
+            <a href={pathFor(HOME_HERO_CTA.secondary)} onClick={go(HOME_HERO_CTA.secondary)} className="pill pill-soft pill-lg">
+              {siteText('home.hero.ctaSecondary', 'Read the docs')}
+            </a>
+          </div>
+          <p className="fine">{siteText('home.hero.note', 'Free and open source. Nothing to install.')}</p>
+        </div>
+        <HeroDevices light={light} />
+      </section>
 
-          {/* Rotating Orbital Rings */}
-          <div
-            className="absolute inset-1 rounded-full border border-[var(--accent)] opacity-40 animate-spin-slow"
-            style={{ animationDuration: '14s' }}
-          />
-          <div
-            className="absolute inset-3 rounded-full border border-dashed border-[var(--accent)] opacity-30 animate-spin-slow"
-            style={{ animationDuration: '22s', animationDirection: 'reverse' }}
-          />
+      {/* Stats + quick start */}
+      <section className="card-wide">
+        <h2 className="title-3 text-center">{siteText('home.stats.title', 'Built for the moment before you paste')}</h2>
+        <dl className="stats">
+          <div><dt>Uploads</dt><dd>0</dd></div>
+          <div><dt>Built-in detectors</dt><dd>{HOME_DETECTOR_COUNT}</dd></div>
+          <div><dt>Ways to run it</dt><dd>3</dd></div>
+        </dl>
+        <div className="quick-start">
+          <h3 className="title-3">{siteText('home.quick.title', 'Try it in your terminal')}</h3>
+          <p className="text-[var(--muted)] text-lg">{siteText('home.quick.intro', 'One command. Node 18 or newer, nothing to install first.')}</p>
+          <div className="quick-row">
+            <code className="quick-field">{QUICK_COMMAND}</code>
+            <button type="button" className="pill pill-grey" onClick={() => quick.copy(QUICK_COMMAND)}>
+              {quick.copied ? <Check size={16} /> : <Copy size={16} />}
+              {quick.copied ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+        </div>
+      </section>
 
-          {/* Center Logo Bubble */}
-          <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[var(--panel)] border-2 border-[var(--line)] flex items-center justify-center shadow-xl">
-            <svg
-              className="w-9 h-9 sm:w-11 sm:h-11"
-              viewBox="0 0 64 64"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M18 15h-7v34h7M46 15h7v34h-7"
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="5"
-                strokeLinecap="square"
-              />
-              <path
-                d="M22 28h20v8H22z"
-                fill="var(--text)"
-                transform="skewX(-12)"
-                style={{ transformOrigin: '32px 32px' }}
-              />
-            </svg>
+      {/* Dark: CLI and MCP */}
+      <section className="panel panel-night">
+        <div className="hero-copy">
+          <p className="app-badge app-badge-dark"><span className="tool-tile tool-tile-night is-md"><Terminal size={30} strokeWidth={1.75} /></span> AIScrubber CLI</p>
+          <h2 className="display-2">
+            {siteText('home.cli.titleLead', 'The')} <span className="gradient-text">{siteText('home.cli.titleAccent', 'same engine')}</span> {siteText('home.cli.titleTail', 'everywhere')}
+          </h2>
+          <p className="lede lede-dark">{siteText('home.cli.intro', 'Scrub files, block secrets at commit time, and let your AI editor scrub before it reads.')}</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href={pathFor('docs')} onClick={go('docs')} className="pill pill-white pill-lg">Get started</a>
+            <a href="https://github.com/poorvith-mp/aiscrubber" target="_blank" rel="noreferrer" className="pill pill-dark pill-lg">View on GitHub</a>
           </div>
         </div>
 
-        {/* Dynamic Rotating Security Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[var(--line)] bg-[var(--surface-sunken)] shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-ping" />
-          <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wide transition-all duration-300">
-            {phrases[phraseIndex % phrases.length]}
-          </span>
+        <div className="terminal" data-reveal aria-label="Example terminal session">
+          <div className="terminal-bar">
+            <span className="dots" aria-hidden="true"><i /><i /><i /></span>
+            <span className="terminal-title">~/projects/checkout</span>
+          </div>
+          <pre className="terminal-body">
+            {TERMINAL_LINES.map((line, i) => <span key={i} className="t-line" style={{ '--i': i } as React.CSSProperties}>{line}{'\n'}</span>)}
+          </pre>
         </div>
 
-        {/* Headline */}
-        <div className="space-y-4">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-headline font-bold tracking-tight text-[var(--text)] leading-[1.08]">
-            {siteText('home.hero.titleLead', 'Sanitize sensitive data')} <br className="hidden sm:inline" />
-            <span className="italic font-normal text-[var(--accent)]">{siteText('home.hero.titleAccent', 'before')}</span> {siteText('home.hero.titleTail', 'it travels.')}
-          </h1>
-
-          <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-2xl mx-auto">
-            {siteText('home.hero.intro', 'The browser-local privacy desk. Remove invisible Unicode artifacts, mask prompt secrets with reversible constants, clean supported image metadata, and redact screenshots in memory.')}
-          </p>
+        <div className="section-head section-head-dark">
+          <div>
+            <h3 className="title-2">{siteText('home.cli.cardsTitle', 'Works where you work.')}</h3>
+            <p className="lede-dark text-lg max-w-2xl">{siteText('home.cli.cardsIntro', 'The browser, the CLI and the MCP server share one engine, so the same input gives the same output everywhere.')}</p>
+          </div>
+          <a href={pathFor('docs')} onClick={go('docs')} className="pill pill-dark">Read the docs</a>
         </div>
-
-        {/* Main CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => onSelectTool('scrub')}
-            className="btn-primary text-sm sm:text-base font-bold px-8 py-3.5 rounded-xl shadow-lg hover:scale-105 transition-all flex items-center gap-2 w-full sm:w-auto justify-center"
-          >
-            <span>{siteText('home.hero.ctaPrimary', 'Launch Privacy Suite')}</span>
-            <ArrowRight size={18} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectTool('docs')}
-            className="btn-secondary text-sm sm:text-base font-semibold px-6 py-3.5 rounded-xl flex items-center gap-2 w-full sm:w-auto justify-center hover:border-[var(--accent)] transition-all"
-          >
-            <span>{siteText('home.hero.ctaSecondary', 'Explore Documentation')}</span>
-            <ChevronRight size={16} />
-          </button>
+        <div className="night-cards" data-reveal>
+          <article>
+            <p className="night-label">Command line</p>
+            <h4>Scrub, mask and inspect files</h4>
+            <p>Clean logs before you attach them. Large files stream, so size is not a problem.</p>
+            <div className="chips chips-dark"><span>scrub</span><span>mask</span><span>unmask</span><span>inspect</span><span>strip-metadata</span></div>
+          </article>
+          <article>
+            <p className="night-label">Pre-commit hook</p>
+            <h4>Stop secrets at the commit</h4>
+            <p>Check staged changes and fail the commit when a key or password is about to go in.</p>
+            <div className="chips chips-dark"><span>check --staged</span><span>Husky</span><span>pre-commit</span></div>
+          </article>
+          <article>
+            <p className="night-label">MCP server</p>
+            <h4>Give your AI editor a scrubber</h4>
+            <p>Six tools over stdio, so the assistant can mask a prompt and restore its own answer.</p>
+            <div className="chips chips-dark"><span>Claude Code</span><span>Cursor</span><span>Claude Desktop</span></div>
+          </article>
         </div>
+      </section>
 
-        {/* Guarantees Tagline */}
-        <div className="flex items-center justify-center gap-6 text-xs text-[var(--muted)] pt-2 flex-wrap font-mono">
-          {guarantees.map((item, i) => (
-            <span key={i} className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[var(--accent)]" />
-              {item.text}
-            </span>
+      {/* Rule packs */}
+      <section className="panel panel-lav">
+        <div className="hero-copy">
+          <p className="app-badge"><span className="tool-tile is-md"><GitCommitHorizontal size={30} strokeWidth={1.75} /></span> Custom rules</p>
+          <h2 className="display-2">{siteText('home.rules.title', 'Teach it your formats')}</h2>
+          <p className="lede">{siteText('home.rules.intro', 'Add the words and patterns your team uses, or start from a ready-made rule pack.')}</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href={pathFor('scrub')} onClick={go('scrub')} className="pill pill-lav pill-lg">Add a rule</a>
+            <a href={pathFor('docs')} onClick={go('docs')} className="pill pill-soft pill-lg">Rules guide</a>
+          </div>
+        </div>
+        <div className="py-8 sm:py-12"><RuleBlocks /></div>
+        <div className="section-head">
+          <div>
+            <h3 className="title-2">{siteText('home.packs.title', 'Ready-made rule packs.')}</h3>
+            <p className="text-[var(--muted)] text-lg max-w-xl">{siteText('home.packs.intro', 'Turn a pack on in .aiscrubrc.json, then add your own rules on top.')}</p>
+          </div>
+          <a href={pathFor('docs')} onClick={go('docs')} className="pill pill-soft">Learn more</a>
+        </div>
+        <div className="pack-cards" data-reveal>
+          {HOME_PACKS.map((pack) => (
+            <article key={pack.name}>
+              <p className="flex items-center gap-2.5 font-semibold"><span className="tool-tile is-sm"><BookOpen size={24} strokeWidth={1.75} /></span>{pack.title}</p>
+              <p className="pack-figure">{pack.tokens.length} rules</p>
+              <p className="text-[var(--muted)]">{pack.body}</p>
+              <div className="chips">{pack.tokens.map((t) => <span key={t}>{t}</span>)}</div>
+              <code className="pack-flag">"extends": ["{pack.name}"]</code>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* LIVE INTERACTIVE DEMO PREVIEW WIDGET */}
-      <section className="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-[var(--panel)] border border-[var(--line)] shadow-2xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[var(--accent-tint)] flex items-center justify-center text-[var(--accent)]">
-              <Sparkles size={18} />
-            </div>
-            <div>
-              <h3 className="font-headline font-bold text-base sm:text-lg text-[var(--text)]">
-                {siteText('home.demo.title', 'Live Interactive Demonstration')}
-              </h3>
-              <p className="text-xs text-[var(--muted)]">
-                {siteText('home.demo.subtitle', 'Toggle below to see deterministic tokenization in real time.')}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsScrubbedDemo((val) => !val)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                isScrubbedDemo
-                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'bg-[var(--surface-sunken)] text-[var(--text)] border border-[var(--line)]'
-              }`}
-            >
-              <Zap size={14} />
-              {isScrubbedDemo ? 'Showing Sanitized State' : 'Click to Sanitize'}
-            </button>
-          </div>
+      {/* Privacy + tool picker */}
+      <section className="panel panel-fade">
+        <div className="hero-copy">
+          <BrandLogo className="w-20 h-20 mx-auto" />
+          <h2 className="display-2">{siteText('home.privacy.title', 'Private by default')}</h2>
+          <p className="lede">{siteText('home.privacy.intro', 'Nothing you paste leaves this tab. The code is open, and the list of allowed network origins is in the repository.')}</p>
+          <a href={pathFor('legal')} onClick={go('legal')} className="pill pill-soft pill-lg">Privacy and terms</a>
+        </div>
+        <div className="proof-grid" data-reveal>
+          {PRIVACY_CARDS.map(({ icon: Icon, value, body }) => (
+            <article key={value}>
+              <span className="tool-tile"><Icon size={34} strokeWidth={1.75} /></span>
+              <p className="proof-value">{value}</p>
+              <p className="text-[var(--muted)]">{body}</p>
+            </article>
+          ))}
         </div>
 
-        {/* Interactive Code / Text Window */}
-        <div className="relative rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] p-5 font-mono text-xs leading-relaxed overflow-hidden">
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--line)] text-[var(--muted)]">
-            <span className="text-[11px] font-bold text-[var(--text)] flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 inline-block" />
-              <span className="ml-2 font-mono text-[10px] text-[var(--muted)]">
-                {isScrubbedDemo ? 'STATUS: PROTECTED & TOKENIZED' : 'STATUS: SENSITIVE RAW DRAFT'}
-              </span>
-            </span>
+        <hr className="soft-rule" />
 
-            <button
-              type="button"
-              onClick={async () => {
-                await navigator.clipboard.writeText(isScrubbedDemo ? demoScrubbedText : demoRawText);
-                setCopiedDemo(true);
-                setTimeout(() => setCopiedDemo(false), 1800);
-              }}
-              className="text-[11px] text-[var(--accent)] hover:underline flex items-center gap-1 font-bold"
-            >
-              {copiedDemo ? <Check size={13} /> : <Copy size={13} />}
-              {copiedDemo ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-
-          <pre className="text-[var(--text)] whitespace-pre-wrap transition-all duration-300">
-            {isScrubbedDemo ? demoScrubbedText : demoRawText}
-          </pre>
+        <div className="hero-copy hero-copy-tight">
+          <h2 className="title-1">{siteText('home.tasks.title', 'One engine, three tools.')}</h2>
+          <p className="lede">{siteText('home.tasks.intro', 'Pick the tool for what you are about to share.')}</p>
+        </div>
+        <div className="picker" data-reveal>
+          {HOME_TASKS.map((task) => {
+            const Icon = PRODUCT_ICONS[task.view];
+            return (
+              <a key={task.view} href={pathFor(task.view)} onClick={go(task.view)} className="picker-row">
+                <span className="tool-tile is-md"><Icon size={28} /></span>
+                <span className="picker-text">
+                  <span className="picker-have">{task.have}</span>
+                  <span className="picker-does">{task.does}</span>
+                </span>
+                <span className="picker-open">{toolLabel(task.view)} <ChevronRight size={16} /></span>
+              </a>
+            );
+          })}
         </div>
       </section>
 
-      <section aria-label="Engine demonstrations" className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {DEMO_SCENARIOS.map((scenario) => <article key={scenario.id} className="p-4 border border-[var(--line)] rounded-xl">
-          <h3 className="font-bold">{scenario.title}</h3>
-          <details className="text-xs my-3"><summary>Inspect real engine input and output</summary><pre className="whitespace-pre-wrap">{scenario.input}</pre><pre className="whitespace-pre-wrap mt-3">{scenario.output}</pre></details>
-          <a className="btn-secondary text-xs" href={`/?demo=${scenario.id}#${scenario.workspace}`}>Open prefilled workspace</a>
-        </article>)}
-      </section>
-      {/* 5 CORE ENGINES BENTO GRID */}
-      <section className="space-y-6 max-w-5xl mx-auto">
-        <div className="text-center space-y-2">
-          <span className="badge-emerald">{siteText('home.engines.badge', 'Five Dedicated Engines')}</span>
-          <h2 className="text-2xl sm:text-4xl font-headline font-bold text-[var(--text)]">
-            {siteText('home.engines.title', 'The Complete Browser-Local Privacy Suite')}
-          </h2>
-          <p className="text-sm text-[var(--muted)] max-w-xl mx-auto">
-            {siteText('home.engines.intro', 'Choose the exact engine required for your task. Zero configuration, zero cloud roundtrips.')}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-4">
-          {/* Card 1: Text Scrubber */}
-          <a
-            href="#scrub"
-            onClick={() => onSelectTool('scrub')}
-            className="p-6 rounded-3xl bg-[var(--panel)] border border-[var(--line)] hover:border-[var(--accent)] cursor-pointer group transition-all duration-300 hover:-translate-y-1 shadow-lg space-y-4"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-tint)] text-[var(--accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
-              <FileCode2 size={24} />
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  {siteText('home.engine.scrub.title', 'Text Scrubber')}
-                </h3>
-                <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                {siteText('home.engine.scrub.body', 'Scan logs, emails, and source code against 9 built-in detector classes plus custom rules. Review a tokenized diff before sharing.')}
-              </p>
-            </div>
-          </a>
-
-          {/* Card 2: Prompt Enhancer */}
-          <a
-            href="#prompt"
-            onClick={() => onSelectTool('prompt')}
-            className="p-6 rounded-3xl bg-[var(--panel)] border border-[var(--line)] hover:border-[var(--accent)] cursor-pointer group transition-all duration-300 hover:-translate-y-1 shadow-lg space-y-4"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-tint)] text-[var(--accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Bot size={24} />
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  {siteText('home.engine.prompt.title', 'Prompt Enhancer')}
-                </h3>
-                <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                {siteText('home.engine.prompt.body', 'Mask confidential variables with constants (`{{API_KEY_1}}`), download a session key, query ChatGPT/Claude safely, and restore AI responses in 1 click.')}
-              </p>
-            </div>
-          </a>
-
-          {/* Card 3: AI Watermark Remover (NEW) */}
-          <a
-            href="#watermark"
-            onClick={() => onSelectTool('watermark')}
-            className="p-6 rounded-3xl bg-[var(--panel)] border-2 border-[var(--accent)] hover:scale-[1.02] cursor-pointer group transition-all duration-300 shadow-xl space-y-4 relative overflow-hidden"
-          >
-            <div className="absolute top-3 right-3">
-              <span className="badge-emerald text-[10px]">NEW</span>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center group-hover:scale-110 transition-transform font-bold">
-              <Sparkles size={24} />
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  {siteText('home.engine.watermark.title', 'AI Text Watermark & Unicode Cleaner')}
-                </h3>
-                <ArrowRight size={16} className="text-[var(--accent)] group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                {siteText('home.engine.watermark.body', 'Remove selected zero-width and Tag Plane markers (`\\u200B`, `\\uFEFF`), normalize synthetic spaces, flag confusables, and optionally clean AI-style copy patterns.')}
-              </p>
-            </div>
-          </a>
-
-          {/* Card 4: Metadata & C2PA Desk */}
-          <a
-            href="#metadata"
-            onClick={() => onSelectTool('metadata')}
-            className="p-6 rounded-3xl bg-[var(--panel)] border border-[var(--line)] hover:border-[var(--accent)] cursor-pointer group transition-all duration-300 hover:-translate-y-1 shadow-lg space-y-4"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-tint)] text-[var(--accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
-              <FileSpreadsheet size={24} />
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  {siteText('home.engine.metadata.title', 'Metadata & C2PA Desk')}
-                </h3>
-                <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                {siteText('home.engine.metadata.body', 'Inspect C2PA-compatible markers, edit standard author tags, and remove supported EXIF/GPS metadata from images locally.')}
-              </p>
-            </div>
-          </a>
-
-          {/* Card 5: Visual Redactor */}
-          <a
-            href="#media"
-            onClick={() => onSelectTool('media')}
-            className="p-6 rounded-3xl bg-[var(--panel)] border border-[var(--line)] hover:border-[var(--accent)] cursor-pointer group transition-all duration-300 hover:-translate-y-1 shadow-lg space-y-4 md:col-span-2 lg:col-span-2"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-[var(--accent-tint)] text-[var(--accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
-              <ImageIcon size={24} />
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold font-headline text-[var(--text)]">
-                  {siteText('home.engine.media.title', 'Visual Media Redactor')}
-                </h3>
-                <ArrowRight size={16} className="text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                {siteText('home.engine.media.body', 'Interactive HTML5 Canvas tool to blur faces, pixelate sensitive credentials, and black out private numbers in screenshots before public sharing.')}
-              </p>
-            </div>
+      {/* FAQs */}
+      <section className="faq">
+        <h2 className="title-1">FAQs</h2>
+        <div>
+          <ul className="faq-list">
+            {HOME_FAQS.map((faq, i) => {
+              const open = openFaq === i;
+              return (
+                <li key={faq.q}>
+                  <h3>
+                    <button type="button" aria-expanded={open} aria-controls={`faq-${i}`} onClick={() => setOpenFaq(open ? null : i)}>
+                      <span>{faq.q}</span>
+                      <Plus size={20} className={`faq-icon ${open ? 'is-open' : ''}`} />
+                    </button>
+                  </h3>
+                  <div id={`faq-${i}`} className="faq-answer" hidden={!open}>
+                    <p>{faq.a}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <a href={pathFor('docs')} onClick={go('docs')} className="text-link mt-8 inline-flex items-center gap-1.5">
+            Read the full documentation <ChevronRight size={16} />
           </a>
         </div>
       </section>
 
-      {/* PRIVACY STATS COUNTER STRIP */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-        {stats.map((stat, i) => (
-          <div key={i} className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] text-center space-y-1">
-            <span className={`text-2xl sm:text-3xl font-headline font-bold ${i % 3 === 0 ? 'text-[var(--accent)]' : 'text-[var(--text)]'}`}>
-              {stat.value}
-            </span>
-            <p className="text-xs text-[var(--muted)] font-mono">{stat.label}</p>
-          </div>
-        ))}
+      {/* Open source card */}
+      <section className="card-wide card-cta">
+        <span className="tool-tile is-xl mx-auto"><ShieldCheck size={46} strokeWidth={1.5} /></span>
+        <h2 className="title-3">{siteText('home.oss.title', 'Free and open source')}</h2>
+        <p className="text-[var(--muted)] text-lg">{siteText('home.oss.intro', 'Star the repository to follow releases, or tell us what to build next.')}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a href="https://github.com/poorvith-mp/aiscrubber" target="_blank" rel="noreferrer" className="pill pill-ink pill-lg">
+            <GithubIcon className="w-4 h-4" /> Star on GitHub{starCount ? ` (${starCount.toLocaleString()})` : ''}
+          </a>
+          <button type="button" onClick={onFeedback} className="pill pill-soft pill-lg">Send feedback</button>
+        </div>
       </section>
     </div>
   );

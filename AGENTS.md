@@ -40,7 +40,7 @@ This file is the single source of repo rules for every agent (Antigravity, Gemin
 ## Easy to get wrong
 - **Entropy suppression can hide real secrets** that look like hashes. `inspect --no-suppress` shows everything; keep that escape hatch working.
 - **Unicode findings don't prove a model or a vendor watermark.** UI and docs must not claim they do.
-- **The Metadata Desk detects markers; it does not verify C2PA signatures.**
+- **The Image Cleaner detects C2PA markers; it does not verify C2PA signatures.**
 - **`.aiscrub.json` session keys hold originals.** They are git-ignored here; never log or print them.
 - **Large files stream** (over 64 MiB automatically). Streaming and in-memory paths must agree (`tests/stream.test.ts`).
 - **The sponsorship prompt** appears after a successful workflow (`src/lib/sponsorship.ts`); it must never block or gate the result.

@@ -2,6 +2,10 @@
 
 One line each, newest first.
 
+- **2026-12-12** · Unknown addresses get a real 404: the Worker compares the asset response's ETag with index.html's to tell the single-page fallback from a real file (guides, robots.txt), then serves the shell with status 404 and `noindex`. Docs and Privacy became single scrolling pages; the privacy page now lists exactly what the visit counter sends.
+- **2026-12-12** · Pages moved from hash routes to real paths (`/text-scrubber`, `/privacy`, `/docs` ...), by Poorvith's call: shareable, indexable, one title per page. Old `#` links redirect, so launch posts and bookmarks keep working. The name stays AIScrubber; the bracket mark with the purple bar is the logo, favicon and social image.
+- **2026-12-12** · Five browser tools became three, by Poorvith's call. Prompt Masker is now the Text Scrubber's Restore a reply tab (same engine, same session key); Metadata Desk and Media Redactor are one Image Cleaner. Old links `#prompt`, `#metadata` and `#media` redirect (`src/lib/navigation.ts`). CLI and MCP commands are unchanged.
+- **2026-12-12** · Site redesign modelled on the layout of aave.com (picked by Poorvith from recent.design): white and lavender panels, Figtree, pill buttons, a Products menu in the header, one shared footer. Our own logo, copy and HTML mockups; no reference assets. Landing facts are checked against the code (`src/lib/landing.ts`, `tests/landing.test.ts`). The product name is under review.
 - **2026-12-05** · Repo adopts the workspace repo standard: `AGENTS.md` is the single source of rules; `CLAUDE.md` and `GEMINI.md` point to it.
 - **2026-11-29** · Planned (not built): a paid tier with sign-in. Today's code has no accounts or server; see `backlog/`.
 - **2026-09-26** · Show a sponsorship prompt after a successful workflow; payment stays voluntary and never gates a result.
