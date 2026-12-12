@@ -1,5 +1,9 @@
 // @vitest-environment node
+import { webcrypto } from 'node:crypto';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+
+// Workers always have Web Crypto (the kit uses it for CSP nonces); Node 18 lacks the global.
+if (!globalThis.crypto) Object.defineProperty(globalThis, 'crypto', { value: webcrypto });
 
 type Env = { ASSETS: { fetch: (req: Request) => Promise<Response> }; SITE_KV: { get: (key: string) => Promise<unknown> } };
 
@@ -73,5 +77,31 @@ describe('site Worker (site kit)', () => {
     const env = { ASSETS: assets, SITE_KV: { get: async () => { throw new Error('down'); } } };
     const res = await w.fetch(new Request('https://aiscrubber.poorvithmp.com/'), env, ctx);
     expect(res.status).toBe(200);
+  });
+
+  test('an unknown path gets the app shell with a 404 status', async () => {
+    const shell = '<!doctype html><html><head><title>AIScrubber</title></head><body><div id="root"></div></body></html>';
+    // The asset store answers a missing file with index.html, same ETag as the real one.
+    const spa = { fetch: async () => new Response(shell, { headers: { 'Content-Type': 'text/html', ETag: '"index"' } }) };
+    const w = await worker();
+    const res = await w.fetch(new Request('https://aiscrubber.poorvithmp.com/nope'), { ASSETS: spa, SITE_KV: kv({}) }, ctx);
+    expect(res.status).toBe(404);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    expect(await res.text()).toContain('id="root"');
+  });
+
+  test('real files and app pages are not mistaken for a 404', async () => {
+    const files = {
+      fetch: async (req: Request) => new URL(req.url).pathname === '/guides/scrub-logs-before-sharing/'
+        ? new Response('<html><title>Guide</title></html>', { headers: { 'Content-Type': 'text/html', ETag: '"guide"' } })
+        : new Response('<html><div id="root"></div></html>', { headers: { 'Content-Type': 'text/html', ETag: '"index"' } }),
+    };
+    const w = await worker();
+    const env = { ASSETS: files, SITE_KV: kv({}) };
+    const guide = await w.fetch(new Request('https://aiscrubber.poorvithmp.com/guides/scrub-logs-before-sharing/'), env, ctx);
+    expect(guide.status).toBe(200);
+    expect(await guide.text()).toContain('Guide');
+    const page = await w.fetch(new Request('https://aiscrubber.poorvithmp.com/text-scrubber'), env, ctx);
+    expect(page.status).toBe(200);
   });
 });
