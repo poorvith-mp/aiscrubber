@@ -9,14 +9,98 @@
           "key": "page:/:title",
           "label": "Browser tab and search title",
           "type": "text",
-          "default": "AIScrubber — Browser-Local Secret, Metadata & Unicode Cleaner",
-          "max": 70
+          "default": "AIScrubber: Scrub secrets before you paste into AI",
+          "max": 90
         },
         {
           "key": "page:/:description",
           "label": "Search description",
           "type": "long",
-          "default": "Browser-local privacy desk: remove supported image metadata, remove invisible Unicode artifacts, scrub PII logs into tokens, mask AI prompts, and wipe EXIF/GPS metadata in local memory.",
+          "default": "Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser.",
+          "max": 300
+        },
+        {
+          "key": "page:/text-scrubber:title",
+          "label": "Text Scrubber: browser tab and search title",
+          "type": "text",
+          "default": "Text Scrubber: Hide API keys and emails before you paste into AI | AIScrubber",
+          "max": 90
+        },
+        {
+          "key": "page:/text-scrubber:description",
+          "label": "Text Scrubber: search description",
+          "type": "long",
+          "default": "Swap API keys, emails, IPs and card numbers for tokens like [EMAIL_1], then put the real values back into the AI reply. Runs in your browser.",
+          "max": 300
+        },
+        {
+          "key": "page:/watermark-cleaner:title",
+          "label": "Watermark Cleaner: browser tab and search title",
+          "type": "text",
+          "default": "Watermark Cleaner: Remove hidden characters from AI text | AIScrubber",
+          "max": 90
+        },
+        {
+          "key": "page:/watermark-cleaner:description",
+          "label": "Watermark Cleaner: search description",
+          "type": "long",
+          "default": "Remove zero-width characters, Unicode tags, odd spaces and look-alike letters from text copied out of ChatGPT, Claude or Gemini. Runs in your browser.",
+          "max": 300
+        },
+        {
+          "key": "page:/image-cleaner:title",
+          "label": "Image Cleaner: browser tab and search title",
+          "type": "text",
+          "default": "Image Cleaner: Remove GPS, EXIF and C2PA metadata from images | AIScrubber",
+          "max": 90
+        },
+        {
+          "key": "page:/image-cleaner:description",
+          "label": "Image Cleaner: search description",
+          "type": "long",
+          "default": "See the location, camera details and C2PA markers hidden in a photo, cover anything private, and download a clean copy. Images never leave your browser.",
+          "max": 300
+        },
+        {
+          "key": "page:/docs:title",
+          "label": "Docs: browser tab and search title",
+          "type": "text",
+          "default": "Docs: CLI, MCP server and custom rules | AIScrubber",
+          "max": 90
+        },
+        {
+          "key": "page:/docs:description",
+          "label": "Docs: search description",
+          "type": "long",
+          "default": "Use AIScrubber from the browser, the command line, a pre-commit hook or your AI editor over MCP. Detectors, rule packs and examples.",
+          "max": 300
+        },
+        {
+          "key": "page:/privacy:title",
+          "label": "Privacy: browser tab and search title",
+          "type": "text",
+          "default": "Privacy and terms | AIScrubber",
+          "max": 90
+        },
+        {
+          "key": "page:/privacy:description",
+          "label": "Privacy: search description",
+          "type": "long",
+          "default": "What AIScrubber does with your data: nothing leaves your device. The few network requests the site makes, and the terms of use.",
+          "max": 300
+        },
+        {
+          "key": "page:/about:title",
+          "label": "About: browser tab and search title",
+          "type": "text",
+          "default": "About AIScrubber and Poorvith M P",
+          "max": 90
+        },
+        {
+          "key": "page:/about:description",
+          "label": "About: search description",
+          "type": "long",
+          "default": "Why AIScrubber exists, the rules it follows, and who builds it.",
           "max": 300
         }
       ]
@@ -26,201 +110,154 @@
       "title": "Home: top of the page",
       "fields": [
         {
-          "key": "home.hero.badges",
-          "label": "Rotating badge lines",
-          "type": "list",
-          "default": "[{\"text\":\"Removing Invisible Unicode & Copy Artifacts\"},{\"text\":\"Masking API Keys & Secrets for LLMs\"},{\"text\":\"Stripping C2PA Manifests & EXIF GPS Coordinates\"},{\"text\":\"Scrubbing PII & Bearer Tokens in Incident Logs\"},{\"text\":\"Redacting Sensitive Details in Screenshots\"}]",
-          "itemFields": [
-            {
-              "key": "text",
-              "label": "Line",
-              "type": "text"
-            }
-          ]
-        },
-        {
-          "key": "home.hero.titleLead",
-          "label": "Headline, first part",
+          "key": "home.hero.title",
+          "label": "hero title",
           "type": "text",
-          "default": "Sanitize sensitive data",
-          "max": 120
-        },
-        {
-          "key": "home.hero.titleAccent",
-          "label": "Headline, highlighted word",
-          "type": "text",
-          "default": "before",
-          "max": 120
-        },
-        {
-          "key": "home.hero.titleTail",
-          "label": "Headline, last part",
-          "type": "text",
-          "default": "it travels.",
-          "max": 120
+          "default": "Paste without leaking"
         },
         {
           "key": "home.hero.intro",
-          "label": "Intro paragraph",
+          "label": "hero intro",
           "type": "long",
-          "default": "The browser-local privacy desk. Remove invisible Unicode artifacts, mask prompt secrets with reversible constants, clean supported image metadata, and redact screenshots in memory.",
-          "max": 1000
+          "default": "Hide API keys, emails and personal details before your text reaches an AI. Everything runs in your browser."
         },
         {
           "key": "home.hero.ctaPrimary",
-          "label": "Main button",
+          "label": "hero ctaPrimary",
           "type": "text",
-          "default": "Launch Privacy Suite",
-          "max": 120
+          "default": "Start scrubbing"
         },
         {
           "key": "home.hero.ctaSecondary",
-          "label": "Second button",
+          "label": "hero ctaSecondary",
           "type": "text",
-          "default": "Explore Documentation",
-          "max": 120
+          "default": "Read the docs"
         },
         {
-          "key": "home.hero.guarantees",
-          "label": "Promises under the buttons",
-          "type": "list",
-          "default": "[{\"text\":\"Processing Stays Local\"},{\"text\":\"100% In-Browser Memory\"},{\"text\":\"Open Source MIT\"}]",
-          "itemFields": [
-            {
-              "key": "text",
-              "label": "Promise",
-              "type": "text"
-            }
-          ]
-        },
-        {
-          "key": "home.demo.title",
-          "label": "Demo box title",
+          "key": "home.hero.note",
+          "label": "hero note",
           "type": "text",
-          "default": "Live Interactive Demonstration",
-          "max": 120
-        },
-        {
-          "key": "home.demo.subtitle",
-          "label": "Demo box subtitle",
-          "type": "text",
-          "default": "Toggle below to see deterministic tokenization in real time.",
-          "max": 120
+          "default": "Free and open source. Nothing to install."
         }
       ]
     },
     {
       "id": "features",
-      "title": "Home: features",
+      "title": "Home sections",
       "fields": [
         {
-          "key": "home.engines.badge",
-          "label": "Section badge",
+          "key": "home.stats.title",
+          "label": "stats title",
           "type": "text",
-          "default": "Five Dedicated Engines",
-          "max": 120
+          "default": "Built for the moment before you paste"
         },
         {
-          "key": "home.engines.title",
-          "label": "Section title",
+          "key": "home.quick.title",
+          "label": "quick title",
           "type": "text",
-          "default": "The Complete Browser-Local Privacy Suite",
-          "max": 120
+          "default": "Try it in your terminal"
         },
         {
-          "key": "home.engines.intro",
-          "label": "Section intro",
+          "key": "home.quick.intro",
+          "label": "quick intro",
           "type": "text",
-          "default": "Choose the exact engine required for your task. Zero configuration, zero cloud roundtrips.",
-          "max": 120
+          "default": "One command. Node 18 or newer, nothing to install first."
         },
         {
-          "key": "home.engine.scrub.title",
-          "label": "Text Scrubber card: title",
+          "key": "home.cli.titleLead",
+          "label": "cli titleLead",
           "type": "text",
-          "default": "Text Scrubber",
-          "max": 120
+          "default": "The"
         },
         {
-          "key": "home.engine.scrub.body",
-          "label": "Text Scrubber card: text",
+          "key": "home.cli.titleAccent",
+          "label": "cli titleAccent",
+          "type": "text",
+          "default": "same engine"
+        },
+        {
+          "key": "home.cli.titleTail",
+          "label": "cli titleTail",
+          "type": "text",
+          "default": "everywhere"
+        },
+        {
+          "key": "home.cli.intro",
+          "label": "cli intro",
           "type": "long",
-          "default": "Scan logs, emails, and source code against 9 built-in detector classes plus custom rules. Review a tokenized diff before sharing.",
-          "max": 1000
+          "default": "Scrub files, block secrets at commit time, and let your AI editor scrub before it reads."
         },
         {
-          "key": "home.engine.prompt.title",
-          "label": "Prompt Enhancer card: title",
+          "key": "home.cli.cardsTitle",
+          "label": "cli cardsTitle",
           "type": "text",
-          "default": "Prompt Enhancer",
-          "max": 120
+          "default": "Works where you work."
         },
         {
-          "key": "home.engine.prompt.body",
-          "label": "Prompt Enhancer card: text",
+          "key": "home.cli.cardsIntro",
+          "label": "cli cardsIntro",
           "type": "long",
-          "default": "Mask confidential variables with constants (`{{API_KEY_1}}`), download a session key, query ChatGPT/Claude safely, and restore AI responses in 1 click.",
-          "max": 1000
+          "default": "The browser, the CLI and the MCP server share one engine, so the same input gives the same output everywhere."
         },
         {
-          "key": "home.engine.watermark.title",
-          "label": "Unicode Cleaner card: title",
+          "key": "home.rules.title",
+          "label": "rules title",
           "type": "text",
-          "default": "AI Text Watermark & Unicode Cleaner",
-          "max": 120
+          "default": "Teach it your formats"
         },
         {
-          "key": "home.engine.watermark.body",
-          "label": "Unicode Cleaner card: text",
+          "key": "home.rules.intro",
+          "label": "rules intro",
           "type": "long",
-          "default": "Remove selected zero-width and Tag Plane markers (`\\u200B`, `\\uFEFF`), normalize synthetic spaces, flag confusables, and optionally clean AI-style copy patterns.",
-          "max": 1000
+          "default": "Add the words and patterns your team uses, or start from a ready-made rule pack."
         },
         {
-          "key": "home.engine.metadata.title",
-          "label": "Metadata Desk card: title",
+          "key": "home.packs.title",
+          "label": "packs title",
           "type": "text",
-          "default": "Metadata & C2PA Desk",
-          "max": 120
+          "default": "Ready-made rule packs."
         },
         {
-          "key": "home.engine.metadata.body",
-          "label": "Metadata Desk card: text",
+          "key": "home.packs.intro",
+          "label": "packs intro",
           "type": "long",
-          "default": "Inspect C2PA-compatible markers, edit standard author tags, and remove supported EXIF/GPS metadata from images locally.",
-          "max": 1000
+          "default": "Turn a pack on in .aiscrubrc.json, then add your own rules on top."
         },
         {
-          "key": "home.engine.media.title",
-          "label": "Media Redactor card: title",
+          "key": "home.privacy.title",
+          "label": "privacy title",
           "type": "text",
-          "default": "Visual Media Redactor",
-          "max": 120
+          "default": "Private by default"
         },
         {
-          "key": "home.engine.media.body",
-          "label": "Media Redactor card: text",
+          "key": "home.privacy.intro",
+          "label": "privacy intro",
           "type": "long",
-          "default": "Interactive HTML5 Canvas tool to blur faces, pixelate sensitive credentials, and black out private numbers in screenshots before public sharing.",
-          "max": 1000
+          "default": "Nothing you paste leaves this tab. The code is open, and the list of allowed network origins is in the repository."
         },
         {
-          "key": "home.stats",
-          "label": "Stats strip",
-          "type": "list",
-          "default": "[{\"value\":\"Local\",\"label\":\"Content Processing\"},{\"value\":\"100%\",\"label\":\"In-Browser Memory\"},{\"value\":\"5\",\"label\":\"Dedicated Engines\"},{\"value\":\"< 500 ms\",\"label\":\"100 KB Scrub Target\"}]",
-          "itemFields": [
-            {
-              "key": "value",
-              "label": "Big value",
-              "type": "text"
-            },
-            {
-              "key": "label",
-              "label": "Caption",
-              "type": "text"
-            }
-          ]
+          "key": "home.tasks.title",
+          "label": "tasks title",
+          "type": "text",
+          "default": "One engine, three tools."
+        },
+        {
+          "key": "home.tasks.intro",
+          "label": "tasks intro",
+          "type": "text",
+          "default": "Pick the tool for what you are about to share."
+        },
+        {
+          "key": "home.oss.title",
+          "label": "oss title",
+          "type": "text",
+          "default": "Free and open source"
+        },
+        {
+          "key": "home.oss.intro",
+          "label": "oss intro",
+          "type": "long",
+          "default": "Star the repository to follow releases, or tell us what to build next."
         }
       ]
     },
@@ -232,14 +269,14 @@
           "key": "docs.howItWorks.title",
           "label": "Title",
           "type": "text",
-          "default": "The 4-Step Zero-Exposure Workflow",
+          "default": "Get your values back from an AI reply",
           "max": 120
         },
         {
           "key": "docs.howItWorks.steps",
           "label": "Steps",
           "type": "list",
-          "default": "[{\"title\":\"Step 1: Paste & Mask\",\"body\":\"Type your raw prompt. Secrets and endpoints are replaced with `{{API_SECRET_1}}`.\"},{\"title\":\"Step 2: Download Key\",\"body\":\"Click \\\"Download Key (.aiscrub)\\\" to save your local mapping key.\"},{\"title\":\"Step 3: Query AI\",\"body\":\"Send the masked prompt to ChatGPT or Claude. The AI solves the task using placeholder constants.\"},{\"title\":\"Step 4: Restore\",\"body\":\"Paste the AI's response in Tab 2 + your key. Original values are reconstructed automatically.\"}]",
+          "default": "[{\"title\": \"Scrub your prompt\", \"body\": \"Paste it into the Text Scrubber. Private values become tokens like [EMAIL_1].\"}, {\"title\": \"Keep the key\", \"body\": \"The key stays in your tab. Download it from the Download menu if you'll restore later.\"}, {\"title\": \"Ask the AI\", \"body\": \"Copy the safe text into ChatGPT or Claude. The AI works with the tokens.\"}, {\"title\": \"Restore\", \"body\": \"Open Restore a reply and paste the answer. The tokens turn back into your values.\"}]",
           "itemFields": [
             {
               "key": "title",
@@ -260,38 +297,31 @@
       "title": "Docs: overview",
       "fields": [
         {
-          "key": "docs.overview.title",
-          "label": "Overview title",
+          "key": "docs.title",
+          "label": "Title",
           "type": "text",
-          "default": "AIScrubber Overview",
+          "default": "Docs",
           "max": 120
         },
         {
-          "key": "docs.overview.description",
-          "label": "Overview summary",
+          "key": "docs.intro",
+          "label": "Intro",
           "type": "long",
-          "default": "A browser-local privacy desk and developer toolkit designed for the moment before sensitive text or media travels to AI services or public channels.",
+          "default": "Everything AIScrubber does, in the browser, in your terminal and inside your AI editor. It all runs on your own machine.",
           "max": 1000
         },
         {
-          "key": "docs.overview.intro",
-          "label": "Overview intro",
+          "key": "docs.tools.intro",
+          "label": "Tools intro",
           "type": "long",
-          "default": "AIScrubber is an offline-capable privacy desk engineered to solve a fundamental dilemma: sharing enough context with AI models, collaborators, or issue trackers to solve problems without leaking sensitive secrets, credentials, or personal identifiers.",
+          "default": "Open one from the Products menu. Nothing you paste or drop leaves the tab, and there's no account.",
           "max": 1000
         },
         {
-          "key": "docs.overview.guarantee.title",
-          "label": "Guarantee box title",
-          "type": "text",
-          "default": "Core Security Guarantee",
-          "max": 120
-        },
-        {
-          "key": "docs.overview.guarantee.body",
-          "label": "Guarantee box text",
+          "key": "docs.limits.intro",
+          "label": "Limits intro",
           "type": "long",
-          "default": "100% of data processing occurs in local browser memory or local Node.js processes. Text pattern matching, HTML5 canvas redactions, and binary EXIF stripping never make external network requests.",
+          "default": "AIScrubber matches patterns. It doesn't read for meaning, so check the result before you share it.",
           "max": 1000
         }
       ]
@@ -301,87 +331,108 @@
       "title": "Privacy notes",
       "fields": [
         {
-          "key": "legal.badge",
-          "label": "Badge",
-          "type": "text",
-          "default": "Legal & Transparency",
-          "max": 120
-        },
-        {
-          "key": "legal.tagline",
-          "label": "Tagline",
-          "type": "text",
-          "default": "MIT License · Zero Data Storage",
-          "max": 120
-        },
-        {
           "key": "legal.title",
           "label": "Page title",
           "type": "text",
-          "default": "Privacy Policy & Terms of Service",
+          "default": "Privacy and terms",
           "max": 120
         },
         {
           "key": "legal.intro",
           "label": "Intro",
           "type": "long",
-          "default": "Plain-English privacy commitments, browser-memory safety disclosures, and open-source terms.",
+          "default": "The short version: what you paste, drop or type into the tools never leaves your device. Here's the long version.",
           "max": 1000
-        },
-        {
-          "key": "legal.privacy.guarantee.title",
-          "label": "Guarantee box title",
-          "type": "text",
-          "default": "The Local Content Processing Guarantee",
-          "max": 120
-        },
-        {
-          "key": "legal.privacy.guarantee.body",
-          "label": "Guarantee box text",
-          "type": "long",
-          "default": "AIScrubber does not upload your input text, logs, photos, documents, redaction boxes, or token mappings. Those stay in your browser window.",
-          "max": 1000
-        },
-        {
-          "key": "legal.privacy.1.title",
-          "label": "Privacy section 1: title",
-          "type": "text",
-          "default": "1. Local In-Memory Processing",
-          "max": 120
         },
         {
           "key": "legal.privacy.1.body",
           "label": "Privacy section 1: text",
           "type": "long",
-          "default": "When you paste text into the Text Scrubber, enhance prompts in the Prompt Enhancer, upload images into the Metadata Desk, or draw redactions in the Visual Redactor, all computation executes strictly inside your device's CPU and browser memory using client-side JavaScript, Web Workers, HTML5 Canvas APIs, and ArrayBuffers.",
+          "default": "The Text Scrubber, Watermark Cleaner and Image Cleaner all run inside your browser tab. There is no server doing the work and no upload step.",
           "max": 1000
         },
         {
-          "key": "legal.privacy.2.title",
-          "label": "Privacy section 2: title",
+          "key": "legal.stays.title",
+          "label": "Stays title",
           "type": "text",
-          "default": "2. Sensitive Content and External Requests",
+          "default": "Stays on your device",
           "max": 120
         },
         {
-          "key": "legal.privacy.2.body",
-          "label": "Privacy section 2: text",
+          "key": "legal.leaves.title",
+          "label": "Leaves title",
+          "type": "text",
+          "default": "Leaves your browser",
+          "max": 120
+        },
+        {
+          "key": "legal.leaves.note",
+          "label": "Leaves note",
+          "type": "text",
+          "default": "None of these requests carries anything you put into the tools.",
+          "max": 120
+        },
+        {
+          "key": "legal.privacy.ai.body",
+          "label": "Privacy ai body",
           "type": "long",
-          "default": "We do not track, log, intercept, or transmit user-provided content, and we do not store sensitive drafts in cookies or external databases. We count anonymous page visits (no cookies, no personal data, and nothing when Do Not Track is on). It requests the repository's public GitHub star count, and that request does not include pasted text, uploaded files, redaction data, or session keys.",
+          "default": "Once you copy the scrubbed text into ChatGPT, Claude or anything else, that service's own privacy policy applies. That's why the tokens exist: the AI only sees [EMAIL_1], not your email.",
           "max": 1000
         },
         {
-          "key": "legal.privacy.4.title",
-          "label": "Privacy section 4: title",
+          "key": "legal.visits.body",
+          "label": "Visits body",
+          "type": "long",
+          "default": "I want to know which pages people use, so the site runs a small counter from my own server (edge.poorvithmp.com). It doesn't use cookies, and it never sends keystrokes, text, form values or what's on your screen.",
+          "max": 1000
+        },
+        {
+          "key": "legal.terms.2.title",
+          "label": "Terms 2 title",
           "type": "text",
-          "default": "4. Third-Party AI Considerations",
+          "default": "Check before you share",
           "max": 120
         },
         {
-          "key": "legal.privacy.4.body",
-          "label": "Privacy section 4: text",
+          "key": "legal.terms.2.body",
+          "label": "Terms 2 body",
           "type": "long",
-          "default": "When you copy masked prompts from the Prompt Enhancer to third-party services (e.g. OpenAI, Anthropic, Google), those third parties operate under their respective privacy policies. AIScrubber enables you to mask confidential variables with synthetic constants (`{{API_SECRET_1}}`) before you send prompts to those services.",
+          "default": "It matches patterns and doesn't understand context. You're responsible for reading the result before you send or publish it.",
+          "max": 1000
+        },
+        {
+          "key": "legal.terms.3.title",
+          "label": "Terms 3 title",
+          "type": "text",
+          "default": "No warranty",
+          "max": 120
+        },
+        {
+          "key": "legal.terms.3.body",
+          "label": "Terms 3 body",
+          "type": "long",
+          "default": "It's provided as is. If it misses something or a file comes out wrong, the authors aren't liable for the damage.",
+          "max": 1000
+        },
+        {
+          "key": "legal.contact.title",
+          "label": "Contact title",
+          "type": "text",
+          "default": "Questions about your data?",
+          "max": 120
+        },
+        {
+          "key": "legal.contact.body",
+          "label": "Contact body",
+          "type": "text",
+          "default": "Open an issue on GitHub and I'll answer there.",
+          "max": 120
+        },
+        {
+          "key": "legal.feedback.body",
+          "label": "Feedback body",
+          "type": "long",
+          "default": "The Send feedback form doesn't send anything itself. It opens your own email app with a message to contact@poorvithmp.com, and you choose whether to send it. The page you were on and your browser name are added to help me reproduce bugs.",
           "max": 1000
         }
       ]
@@ -394,28 +445,28 @@
           "key": "legal.terms.1.title",
           "label": "Terms section 1: title",
           "type": "text",
-          "default": "1. Open Source MIT License",
+          "default": "Open source, MIT license",
           "max": 120
         },
         {
           "key": "legal.terms.1.body",
           "label": "Terms section 1: text",
           "type": "long",
-          "default": "AIScrubber is free and open-source software distributed under the MIT License. You are granted permission to use, inspect, copy, modify, merge, and distribute the application for personal and commercial purposes.",
+          "default": "AIScrubber is free. You can use, copy, change and share it, for personal or commercial work, under the MIT license.",
           "max": 1000
         },
         {
           "key": "legal.terms.4.title",
           "label": "Terms section 4: title",
           "type": "text",
-          "default": "4. Permitted Use",
+          "default": "Use it lawfully",
           "max": 120
         },
         {
           "key": "legal.terms.4.body",
           "label": "Terms section 4: text",
           "type": "long",
-          "default": "You agree to use AIScrubber in compliance with all applicable local, national, and international privacy laws and security regulations (including GDPR, HIPAA, and CCPA).",
+          "default": "Follow the privacy and data laws that apply to you, such as GDPR, HIPAA or the DPDP Act.",
           "max": 1000
         }
       ]
@@ -428,7 +479,7 @@
           "key": "about.badge",
           "label": "Badge",
           "type": "text",
-          "default": "Founder & Builder",
+          "default": "B.Tech CSE student",
           "max": 120
         },
         {
@@ -449,85 +500,99 @@
           "key": "about.bio",
           "label": "Short bio",
           "type": "long",
-          "default": "19-year-old developer building browser-local privacy tools, agent systems, and high-taste web experiences.",
+          "default": "I build tools that catch small problems before they get expensive. AIScrubber is one of them.",
           "max": 1000
         },
         {
           "key": "about.story.title",
           "label": "Story title",
           "type": "text",
-          "default": "Why I Built AIScrubber",
+          "default": "Why I built this",
           "max": 120
         },
         {
           "key": "about.story.p1",
           "label": "Story, paragraph 1",
           "type": "long",
-          "default": "I built AIScrubber for the exact moment before a draft, code snippet, screenshot, or document gets pasted into an AI service, shared in an issue, or sent over an email thread. The context is useful, but the private details inside it—API keys, bearer tokens, client IDs, email addresses, precise GPS coordinates, camera serial numbers—are not meant to travel with it.",
+          "default": "I paste logs into AI chats all the time. Stack traces, failing requests, config dumps. More than once I spotted an API key or a customer's email in the middle of one after I'd already hit enter.",
           "max": 1000
         },
         {
           "key": "about.story.p2",
           "label": "Story, paragraph 2",
           "type": "long",
-          "default": "Most redaction tools require uploading your sensitive files to a backend server. That defeats the entire purpose of redacting in the first place. AIScrubber runs 100% locally in your browser memory via Web Workers, HTML5 Canvas, and client-side ArrayBuffer parsers. Nothing is ever uploaded to any application server.",
+          "default": "Most redaction tools want you to upload the file to their server first. That's the same leak with an extra step. So AIScrubber runs inside your browser tab, and the same engine runs in the CLI and the MCP server. Detection is plain pattern matching. No AI model reads your text.",
           "max": 1000
         },
         {
-          "key": "about.pillar1.title",
-          "label": "Point 1: title",
+          "key": "about.rule1.title",
+          "label": "Rule1 title",
           "type": "text",
-          "default": "100% In-Browser Execution",
+          "default": "Nothing leaves your tab",
           "max": 120
         },
         {
-          "key": "about.pillar1.body",
-          "label": "Point 1: text",
+          "key": "about.rule1.body",
+          "label": "Rule1 body",
           "type": "long",
-          "default": "All text pattern matching, metadata inspection, and canvas blurring execute strictly inside your local browser instance.",
+          "default": "Your text and images are processed on your device. The site has no backend that receives them.",
           "max": 1000
         },
         {
-          "key": "about.pillar2.title",
-          "label": "Point 2: title",
+          "key": "about.rule2.title",
+          "label": "Rule2 title",
           "type": "text",
-          "default": "Reversible AI Roundtrip",
+          "default": "Same input, same output",
           "max": 120
         },
         {
-          "key": "about.pillar2.body",
-          "label": "Point 2: text",
-          "type": "long",
-          "default": "Mask variables with constants before sending to LLMs, download your private key, and reconstruct the AI's response in 1 click.",
-          "max": 1000
-        },
-        {
-          "key": "about.pillar3.title",
-          "label": "Point 3: title",
+          "key": "about.rule2.body",
+          "label": "Rule2 body",
           "type": "text",
-          "default": "Multi-Format Metadata Desk",
+          "default": "Detection is deterministic. Run it twice and you get the same tokens in the same places.",
           "max": 120
         },
         {
-          "key": "about.pillar3.body",
-          "label": "Point 3: text",
-          "type": "long",
-          "default": "Inspect and remove supported EXIF GPS tags, camera identifiers, PNG text, and C2PA-compatible image markers locally.",
-          "max": 1000
-        },
-        {
-          "key": "about.pillar4.title",
-          "label": "Point 4: title",
+          "key": "about.rule3.title",
+          "label": "Rule3 title",
           "type": "text",
-          "default": "Open & Verifiable",
+          "default": "Open source",
           "max": 120
         },
         {
-          "key": "about.pillar4.body",
-          "label": "Point 4: text",
+          "key": "about.rule3.body",
+          "label": "Rule3 body",
           "type": "long",
-          "default": "Built with React, TypeScript, and Tailwind CSS. Clean, inspectable source code available on GitHub.",
+          "default": "MIT licensed. Every detector is in the repo with its tests, so you can check exactly what it looks for.",
           "max": 1000
+        },
+        {
+          "key": "about.story.p3",
+          "label": "Story p3",
+          "type": "long",
+          "default": "It won't catch everything. A name inside a sentence or a password with no label around it can slip through. Read the result before you share it. That's what the review step is for.",
+          "max": 1000
+        },
+        {
+          "key": "about.rules.title",
+          "label": "Rules title",
+          "type": "text",
+          "default": "The rules it follows",
+          "max": 120
+        },
+        {
+          "key": "about.cta.title",
+          "label": "Cta title",
+          "type": "text",
+          "default": "Found something it missed?",
+          "max": 120
+        },
+        {
+          "key": "about.cta.body",
+          "label": "Cta body",
+          "type": "text",
+          "default": "Open an issue with a made-up example of the pattern. Please don't paste the real secret.",
+          "max": 120
         }
       ]
     },
@@ -535,13 +600,6 @@
       "id": "chrome",
       "title": "Header and footer",
       "fields": [
-        {
-          "key": "header.tagline",
-          "label": "Header tagline",
-          "type": "text",
-          "default": "Privacy & Redaction Suite",
-          "max": 120
-        },
         {
           "key": "footer.credit",
           "label": "Footer credit (before the name)",

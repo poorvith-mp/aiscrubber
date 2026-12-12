@@ -1,150 +1,120 @@
-import {
-  AlertTriangle,
-  BookOpen,
-  CheckCircle2,
-  FileCheck,
-  FileText,
-  Lock,
-  Scale,
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
-import { useState } from 'react';
+import { BarChart3, Cloud, FileText, HardDrive, Star, Image as ImageIcon, KeyRound, Scale, ShieldCheck, SlidersHorizontal, TriangleAlert, Type, type LucideIcon } from 'lucide-react';
 import { siteText } from '../lib/siteText';
 
+const UPDATED = '12 December 2026';
+const ISSUES_URL = 'https://github.com/poorvith-mp/aiscrubber/issues';
+
+const STAYS: { Icon: LucideIcon; text: string }[] = [
+  { Icon: FileText, text: 'Text, logs and files you paste or drop' },
+  { Icon: ImageIcon, text: 'Images and the areas you cover' },
+  { Icon: KeyRound, text: 'Restore keys, unless you download one' },
+  { Icon: SlidersHorizontal, text: 'Your custom rules and words to hide' },
+];
+
+const LEAVES: { Icon: LucideIcon; title: string; text: string }[] = [
+  { Icon: Type, title: 'Fonts', text: 'The page loads its fonts from Google Fonts.' },
+  { Icon: Star, title: 'Star count', text: 'It asks GitHub how many stars the repo has.' },
+  { Icon: BarChart3, title: 'Visit counts', text: 'Which pages get read, and roughly how. Details below.' },
+];
+
+const STORED = [
+  ['theme', 'Light or dark mode.'],
+  ['aiscrubber.rules.v1', 'Words and patterns you saved in the Text Scrubber.'],
+  ['pm_notrack', "Set only if you opt out of visit counts."],
+];
+
 export function LegalWorkspace() {
-  const [tab, setTab] = useState<'privacy' | 'terms'>('privacy');
-
   return (
-    <div className="workspace-panel max-w-4xl mx-auto space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--line)]">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="badge-emerald">{siteText('legal.badge', 'Legal & Transparency')}</span>
-            <span className="text-xs text-[var(--muted)] font-mono">
-              {siteText('legal.tagline', 'MIT License · Zero Data Storage')}
-            </span>
-          </div>
-          <h2 className="text-2xl md:text-3xl font-headline font-bold">
-            {siteText('legal.title', 'Privacy Policy & Terms of Service')}
-          </h2>
-          <p className="text-sm text-[var(--muted)] mt-1">
-            {siteText('legal.intro', 'Plain-English privacy commitments, browser-memory safety disclosures, and open-source terms.')}
-          </p>
-        </div>
+    <div className="legal-page">
+      <header className="doc-hero">
+        <span className="tool-tile is-xl"><ShieldCheck size={46} strokeWidth={1.75} /></span>
+        <h1 className="display-2">{siteText('legal.title', 'Privacy and terms')}</h1>
+        <p className="lede">{siteText('legal.intro', "The short version: what you paste, drop or type into the tools never leaves your device. Here's the long version.")}</p>
+        <p className="legal-updated">Updated {UPDATED}</p>
+      </header>
 
-        {/* Tab Switcher */}
-        <div className="flex items-center gap-1 bg-[var(--surface-sunken)] p-1 rounded-xl border border-[var(--line)] self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setTab('privacy')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-bold transition-all ${
-              tab === 'privacy'
-                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                : 'text-[var(--muted)] hover:text-[var(--text)]'
-            }`}
-          >
-            <ShieldCheck size={14} />
-            Privacy Policy
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('terms')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-bold transition-all ${
-              tab === 'terms'
-                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                : 'text-[var(--muted)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Scale size={14} />
-            Terms of Service
-          </button>
+      <section className="legal-split" aria-label="What stays and what leaves">
+        <div className="legal-card legal-stays">
+          <span className="tool-tile is-md"><HardDrive size={28} /></span>
+          <h2>{siteText('legal.stays.title', 'Stays on your device')}</h2>
+          <ul>
+            {STAYS.map(({ Icon, text }) => <li key={text}><Icon size={20} /> {text}</li>)}
+          </ul>
         </div>
+        <div className="legal-card">
+          <span className="tool-tile is-md"><Cloud size={28} /></span>
+          <h2>{siteText('legal.leaves.title', 'Leaves your browser')}</h2>
+          <ul>
+            {LEAVES.map(({ Icon, title, text }) => <li key={title}><Icon size={20} /> <span><strong>{title}.</strong> {text}</span></li>)}
+          </ul>
+          <p>{siteText('legal.leaves.note', 'None of these requests carries anything you put into the tools.')}</p>
+        </div>
+      </section>
+
+      <div className="legal-body">
+        <section id="privacy" className="doc-section">
+          <h2 className="title-2">How the tools work</h2>
+          <p>{siteText('legal.privacy.1.body', 'The Text Scrubber, Watermark Cleaner and Image Cleaner all run inside your browser tab. There is no server doing the work and no upload step.')}</p>
+          <p>{siteText('legal.privacy.ai.body', "Once you copy the scrubbed text into ChatGPT, Claude or anything else, that service's own privacy policy applies. That's why the tokens exist: the AI only sees [EMAIL_1], not your email.")}</p>
+        </section>
+
+        <section id="feedback" className="doc-section">
+          <h2 className="title-2">Feedback</h2>
+          <p>{siteText('legal.feedback.body', "The Send feedback form doesn't send anything itself. It opens your own email app with a message to contact@poorvithmp.com, and you choose whether to send it. The page you were on and your browser name are added to help me reproduce bugs.")}</p>
+        </section>
+
+        <section id="visits" className="doc-section">
+          <h2 className="title-2">Visit counts</h2>
+          <p>{siteText('legal.visits.body', "I want to know which pages people use, so the site runs a small counter from my own server (edge.poorvithmp.com). It doesn't use cookies, and it never sends keystrokes, text, form values or what's on your screen.")}</p>
+          <dl className="doc-defs">
+            <div><dt>What it sends</dt><dd>The page address without its query, the site you came from, how long you read and how far you scrolled, links you followed to other sites, and how many clicks landed in each area of the page.</dd></div>
+            <div><dt>When it stays off</dt><dd>Do Not Track or Global Privacy Control is on, or the page is opened by a bot or test browser.</dd></div>
+            <div><dt>Turn it off yourself</dt><dd>Open any page with <code>?__notrack=1</code> at the end of the address. <code>?__notrack=0</code> turns it back on.</dd></div>
+          </dl>
+        </section>
+
+        <section id="storage" className="doc-section">
+          <h2 className="title-2">Saved in your browser</h2>
+          <p>A few things are kept in your browser's local storage so they're still there next time. Clearing your site data removes them.</p>
+          <dl className="doc-defs">
+            {STORED.map(([key, what]) => <div key={key}><dt><code>{key}</code></dt><dd>{what}</dd></div>)}
+          </dl>
+        </section>
+
+        <section id="terms" className="doc-section">
+          <h2 className="title-2">Terms</h2>
+          <div className="legal-terms">
+            <div>
+              <span className="tool-tile is-sm"><Scale size={22} /></span>
+              <h3>{siteText('legal.terms.1.title', 'Open source, MIT license')}</h3>
+              <p>{siteText('legal.terms.1.body', 'AIScrubber is free. You can use, copy, change and share it, for personal or commercial work, under the MIT license.')}</p>
+            </div>
+            <div>
+              <span className="tool-tile is-sm"><ShieldCheck size={22} /></span>
+              <h3>{siteText('legal.terms.2.title', 'Check before you share')}</h3>
+              <p>{siteText('legal.terms.2.body', "It matches patterns and doesn't understand context. You're responsible for reading the result before you send or publish it.")}</p>
+            </div>
+            <div>
+              <span className="tool-tile is-sm"><TriangleAlert size={22} /></span>
+              <h3>{siteText('legal.terms.3.title', 'No warranty')}</h3>
+              <p>{siteText('legal.terms.3.body', "It's provided as is. If it misses something or a file comes out wrong, the authors aren't liable for the damage.")}</p>
+            </div>
+            <div>
+              <span className="tool-tile is-sm"><FileText size={22} /></span>
+              <h3>{siteText('legal.terms.4.title', 'Use it lawfully')}</h3>
+              <p>{siteText('legal.terms.4.body', 'Follow the privacy and data laws that apply to you, such as GDPR, HIPAA or the DPDP Act.')}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-cta">
+          <div className="flex-1 min-w-[240px]">
+            <h2 className="title-2">{siteText('legal.contact.title', 'Questions about your data?')}</h2>
+            <p>{siteText('legal.contact.body', "Open an issue on GitHub and I'll answer there.")}</p>
+          </div>
+          <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="pill pill-ink pill-lg">Open an issue</a>
+        </section>
       </div>
-
-      {/* PRIVACY POLICY */}
-      {tab === 'privacy' && (
-        <div className="space-y-6 text-sm text-[var(--muted)] leading-relaxed">
-          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 space-y-1">
-            <h3 className="font-bold text-sm flex items-center gap-2">
-              <Lock size={16} />
-              {siteText('legal.privacy.guarantee.title', 'The Local Content Processing Guarantee')}
-            </h3>
-            <p className="text-xs text-emerald-200/90">
-              {siteText('legal.privacy.guarantee.body', 'AIScrubber does not upload your input text, logs, photos, documents, redaction boxes, or token mappings. Those stay in your browser window.')}
-            </p>
-          </div>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.privacy.1.title', '1. Local In-Memory Processing')}</h4>
-            <p>
-              {siteText('legal.privacy.1.body', 'When you paste text into the Text Scrubber, enhance prompts in the Prompt Enhancer, upload images into the Metadata Desk, or draw redactions in the Visual Redactor, all computation executes strictly inside your device\'s CPU and browser memory using client-side JavaScript, Web Workers, HTML5 Canvas APIs, and ArrayBuffers.')}
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.privacy.2.title', '2. Sensitive Content and External Requests')}</h4>
-            <p>
-              {siteText('legal.privacy.2.body', 'We do not track, log, intercept, or transmit user-provided content, and we do not store sensitive drafts in cookies or external databases. We count anonymous page visits (no cookies, no personal data, and nothing when Do Not Track is on). It requests the repository\'s public GitHub star count, and that request does not include pasted text, uploaded files, redaction data, or session keys.')}
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">3. Local Storage Usage</h4>
-            <p>
-              We only use browser <code className="font-mono text-[var(--text)] bg-[var(--surface-sunken)] px-1.5 py-0.5 rounded">localStorage</code> for non-sensitive UI preferences:
-            </p>
-            <ul className="list-disc pl-5 space-y-1 text-xs">
-              <li>Dark/light mode theme selection.</li>
-              <li>Custom keyword and regex rules that you explicitly create and save.</li>
-              <li>Feedback messages submitted through the founder feedback modal.</li>
-            </ul>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.privacy.4.title', '4. Third-Party AI Considerations')}</h4>
-            <p>
-              {siteText('legal.privacy.4.body', 'When you copy masked prompts from the Prompt Enhancer to third-party services (e.g. OpenAI, Anthropic, Google), those third parties operate under their respective privacy policies. AIScrubber enables you to mask confidential variables with synthetic constants (`{{API_SECRET_1}}`) before you send prompts to those services.')}
-            </p>
-          </section>
-        </div>
-      )}
-
-      {/* TERMS OF SERVICE */}
-      {tab === 'terms' && (
-        <div className="space-y-6 text-sm text-[var(--muted)] leading-relaxed">
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.terms.1.title', '1. Open Source MIT License')}</h4>
-            <p>
-              {siteText('legal.terms.1.body', 'AIScrubber is free and open-source software distributed under the MIT License. You are granted permission to use, inspect, copy, modify, merge, and distribute the application for personal and commercial purposes.')}
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">2. Human Review & User Responsibility</h4>
-            <p>
-              AIScrubber utilizes deterministic pattern matching and canvas rendering routines. It does not possess human contextual judgment. <strong>You are solely responsible for reviewing and verifying all scrubbed text, documents, and images before publishing or sending them over public networks.</strong>
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">3. Disclaimer of Warranty</h4>
-            <p className="text-xs font-mono p-4 rounded-xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-              THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className="font-bold text-base text-[var(--text)]">{siteText('legal.terms.4.title', '4. Permitted Use')}</h4>
-            <p>
-              {siteText('legal.terms.4.body', 'You agree to use AIScrubber in compliance with all applicable local, national, and international privacy laws and security regulations (including GDPR, HIPAA, and CCPA).')}
-            </p>
-          </section>
-        </div>
-      )}
     </div>
   );
 }

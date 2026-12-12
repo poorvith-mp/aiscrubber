@@ -4,47 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Primary SEO Meta Tags -->
-    <title>AIScrubber — Browser-Local Secret, Metadata & Unicode Cleaner</title>
-    <meta name="title" content="AIScrubber — Browser-Local Secret, Metadata & Unicode Cleaner" />
-    <meta name="description" content="Browser-local privacy desk: remove supported image metadata, remove invisible Unicode artifacts, scrub PII logs into tokens, mask AI prompts, and wipe EXIF/GPS metadata in local memory." />
-    <meta name="keywords" content="c2pa remover, c2pa stripper, remove c2pa content credentials, ai watermark remover, local content processing, sanitize logs, exif stripper, mask prompt for ai, chatgpt c2pa, dall-e c2pa, poorvith m p" />
+    <!-- Search and link previews. The app swaps title, description and canonical per page (src/lib/navigation.ts ROUTES). -->
+    <title>AIScrubber: Scrub secrets before you paste into AI</title>
+    <meta name="title" content="AIScrubber: Scrub secrets before you paste into AI" />
+    <meta name="description" content="Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser." />
     <meta name="author" content="Poorvith M P" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121118" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://aiscrubber.poorvithmp.com/" />
-    
-    <!-- Icons -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Tab and home-screen icons: the bracket mark with the purple bar -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AIScrubber" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="AIScrubber — Browser-Local Secret, Metadata & Unicode Cleaner" />
-    <meta property="og:description" content="Sanitize text, mask prompt secrets with reversible constants, remove supported image metadata, and clean invisible Unicode locally." />
+    <meta property="og:title" content="AIScrubber: Scrub secrets before you paste into AI" />
+    <meta property="og:description" content="Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser." />
     <meta property="og:url" content="https://aiscrubber.poorvithmp.com/" />
     <meta property="og:image" content="https://aiscrubber.poorvithmp.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AIScrubber Privacy Desk Preview" />
+    <meta property="og:image:alt" content="AIScrubber logo with its three tools: Text Scrubber, Watermark Cleaner and Image Cleaner" />
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@poorvith_mp" />
     <meta name="twitter:creator" content="@poorvith_mp" />
-    <meta name="twitter:title" content="AIScrubber — Browser-Local Secret, Metadata & Unicode Cleaner" />
-    <meta name="twitter:description" content="Sanitize text, prompts, C2PA provenance, EXIF metadata, and visual media locally without uploading your content." />
+    <meta name="twitter:title" content="AIScrubber: Scrub secrets before you paste into AI" />
+    <meta name="twitter:description" content="Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser." />
     <meta name="twitter:image" content="https://aiscrubber.poorvithmp.com/og.png" />
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -54,25 +51,34 @@
           "@id": "https://aiscrubber.poorvithmp.com/#app",
           "name": "AIScrubber",
           "url": "https://aiscrubber.poorvithmp.com/",
+          "image": "https://aiscrubber.poorvithmp.com/og.png",
           "applicationCategory": "SecurityApplication",
-          "operatingSystem": "All modern browsers (Chrome, Firefox, Safari, Edge)",
-          "browserRequirements": "Requires JavaScript. 100% Client-side.",
-          "description": "Browser-local privacy desk and developer CLI to remove supported image metadata, remove invisible Unicode artifacts, mask sensitive variables in AI prompts, scrub PII logs, and sanitize EXIF/GPS metadata.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Poorvith M P",
-            "url": "https://poorvithmp.com",
-            "sameAs": [
-              "https://github.com/poorvith-mp",
-              "https://x.com/poorvith_mp",
-              "https://linkedin.com/in/poorvithmp"
-            ]
-          }
+          "operatingSystem": "Any modern browser",
+          "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
+          "description": "Hide API keys, emails and personal details before your text reaches an AI. Clean hidden characters and image metadata too. Everything runs in your browser.",
+          "featureList": [
+            "Text Scrubber: swap API keys, emails, IPs and card numbers for tokens, then restore them in the AI reply",
+            "Watermark Cleaner: remove zero-width characters, Unicode tags, odd spaces and look-alike letters",
+            "Image Cleaner: remove GPS, EXIF and C2PA metadata and cover private areas"
+          ],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@id": "https://poorvithmp.com/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "aiscrubber",
+          "codeRepository": "https://github.com/poorvith-mp/aiscrubber",
+          "programmingLanguage": "TypeScript",
+          "runtimePlatform": "Node.js",
+          "license": "https://opensource.org/licenses/MIT",
+          "author": { "@id": "https://poorvithmp.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://poorvithmp.com/#person",
+          "name": "Poorvith M P",
+          "url": "https://poorvithmp.com",
+          "sameAs": ["https://github.com/poorvith-mp", "https://x.com/poorvith_mp", "https://linkedin.com/in/poorvithmp"]
         },
         {
           "@type": "FAQPage",
@@ -80,27 +86,23 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does AIScrubber remove supported image metadata?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "AIScrubber detects C2PA-compatible APP11 and PNG metadata markers in local browser memory and can remove them during image cleanup. It does not verify cryptographic signatures or identify the issuing vendor."
-              }
+              "name": "Does AIScrubber send my text, logs or photos to a server?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Detection, redaction and image cleanup run in your browser tab. The site loads Google Fonts and a public GitHub star count, and neither request carries anything you paste or drop." }
             },
             {
               "@type": "Question",
-              "name": "Does AIScrubber send any of my text, logs, or photos to a server?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No user-provided content is uploaded. Regex matching, canvas redactions, binary metadata edits, and invisible-character cleaning happen in client-side memory. The site loads Google Fonts and a public GitHub star count; those requests contain no user content."
-              }
+              "name": "Can I get my real values back after the AI replies?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Text Scrubber swaps each value for a token like [EMAIL_1]. Paste the AI reply into Restore a reply and the real values go back in. The key never leaves your device." }
             },
             {
               "@type": "Question",
-              "name": "How does the Unicode Cleaner work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "It scans text for selected zero-width characters, Unicode Tag Plane tokens, variation selectors, non-standard spaces, confusable characters, and optional literal copy patterns. Findings do not identify the source model or prove a vendor watermark."
-              }
+              "name": "Does the Image Cleaner remove C2PA content credentials?",
+              "acceptedAnswer": { "@type": "Answer", "text": "It detects C2PA markers in JPEG and PNG files and removes them along with GPS and EXIF data. It does not verify C2PA signatures or say who made the image." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the Watermark Cleaner tell if text was written by AI?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. It finds and removes hidden characters, odd spaces and look-alike letters. Those patterns don't prove who or what wrote the text." }
             }
           ]
         }

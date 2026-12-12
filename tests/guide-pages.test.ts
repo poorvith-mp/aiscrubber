@@ -15,7 +15,7 @@ describe('static guide pages', () => {
     expect(html).toContain(`<title>${title}`);
     expect(html).toContain(`https://aiscrubber.poorvithmp.com/guides/${slug}/`);
     expect(html).toContain('Limitations');
-    expect(html).toMatch(/#(?:scrub|prompt)\?demo=/);
+    expect(html).toMatch(/href=\"\/text-scrubber\?demo=[a-z-]+\"/);
   });
 
   test('sitemap contains real guide URLs and no hash-only task URLs', () => {

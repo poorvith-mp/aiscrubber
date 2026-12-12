@@ -6,11 +6,9 @@ AIScrubber is a browser-local privacy toolkit for cleaning sensitive text and im
 
 ## What it does
 
-- Text Scrubber replaces detected credentials, email addresses, IP addresses, payment cards, IDs, and other sensitive values with stable tokens.
-- Prompt Masker exports a local session key so placeholders in an AI response can be restored later.
-- Unicode Cleaner removes selected zero-width characters, Tag Plane tokens, unusual spaces, and confusables. Optional phrase rules clean common AI-style copy patterns.
-- Metadata Desk inspects JPEG, PNG, and WebP images and removes supported EXIF, GPS, PNG text, and C2PA-compatible metadata markers.
-- Media Redactor permanently burns blur, pixelation, or blackout regions into an exported image.
+- Text Scrubber replaces detected credentials, email addresses, IP addresses, payment cards, IDs, and other sensitive values with stable tokens. Its Restore a reply tab uses the local session key to put the originals back into an AI response.
+- Watermark Cleaner removes selected zero-width characters, Tag Plane tokens, unusual spaces, and confusables. Optional phrase rules clean common AI-style copy patterns.
+- Image Cleaner inspects JPEG, PNG, and WebP images, removes supported EXIF, GPS, PNG text, and C2PA-compatible metadata markers, and permanently burns blur, pixelation, or blackout regions into the exported image.
 
 The browser tools process user content in local memory. The site loads Google Fonts and fetches the repository's public GitHub star count. Neither request includes pasted text, files, mappings, or session keys.
 
@@ -27,7 +25,7 @@ npx aiscrubber strip-metadata ./photo.jpg ./screenshot.png
 npx aiscrubber inspect ./incident.log --json
 ```
 
-`strip-metadata` writes sanitized copies for JPEG, PNG, and WebP files, preserving originals and refusing to overwrite existing outputs. PDF rewriting is unsupported. `inspect` scans UTF-8 text; use the browser Metadata Desk to inspect images. Metadata editing supports JPEG and PNG only. C2PA signatures are not verified.
+`strip-metadata` writes sanitized copies for JPEG, PNG, and WebP files, preserving originals and refusing to overwrite existing outputs. PDF rewriting is unsupported. `inspect` scans UTF-8 text; use the browser Image Cleaner to inspect images. Metadata editing supports JPEG and PNG only. C2PA signatures are not verified.
 
 Use `npx aiscrubber help <command>` for command-specific examples.
 
@@ -143,7 +141,7 @@ Task guides: [clean incident logs](https://aiscrubber.poorvithmp.com/guides/scru
 - Detection is deterministic pattern matching, not semantic understanding. Review the output before sharing it.
 - Entropy suppression can hide a real secret that looks like a hash; run `inspect --no-suppress` to see everything.
 - Unicode findings do not prove which model created text or that a vendor watermark exists.
-- The Metadata Desk detects supported binary markers but does not verify cryptographic provenance signatures.
+- The Image Cleaner detects supported binary markers but does not verify cryptographic provenance signatures.
 - Keep `.aiscrub.json` session keys private. They contain the original values required for reconstruction.
 - Work on a copy of important files and verify exported images before deleting originals.
 
