@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 
 export type TextExportFormat = 'txt' | 'md';
 
@@ -13,6 +12,8 @@ export function buildTextExport(text: string, format: TextExportFormat) {
 }
 
 export async function buildTextArchive(items: Array<{ name: string; contents: string }>): Promise<Blob> {
+  // Loaded only when someone downloads a ZIP, so it stays out of the first page load.
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   items.forEach((item, index) => {
     zip.file(`${String(index + 1).padStart(2, '0')}.cleaned.txt`, item.contents);

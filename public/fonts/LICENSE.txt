@@ -1,0 +1,7 @@
+Fonts in this folder are Latin subsets, unmodified, as served by Google Fonts.
+
+Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+IBM Plex Mono: Copyright 2017 IBM Corp. (https://github.com/IBM/plex)
+
+Both are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/

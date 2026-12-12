@@ -2,6 +2,8 @@
 
 One line each, newest first.
 
+- **2026-12-13** · First load: per-page HTML files with `modulepreload` for each page's chunk replace the spinner fallback; JSZip loads only when a ZIP is built; hero entrance motion moves but never hides content, so text and screens count as painted at once.
+- **2026-12-13** · Fonts are self-hosted (Latin subset of Figtree and IBM Plex Mono, OFL) instead of Google Fonts: one fewer origin in the CSP and no CSS-then-font request chain on first load.
 - **2026-12-12** · Unknown addresses get a real 404: the Worker compares the asset response's ETag with index.html's to tell the single-page fallback from a real file (guides, robots.txt), then serves the shell with status 404 and `noindex`. Docs and Privacy became single scrolling pages; the privacy page now lists exactly what the visit counter sends.
 - **2026-12-12** · Pages moved from hash routes to real paths (`/text-scrubber`, `/privacy`, `/docs` ...), by Poorvith's call: shareable, indexable, one title per page. Old `#` links redirect, so launch posts and bookmarks keep working. The name stays AIScrubber; the bracket mark with the purple bar is the logo, favicon and social image.
 - **2026-12-12** · Five browser tools became three, by Poorvith's call. Prompt Masker is now the Text Scrubber's Restore a reply tab (same engine, same session key); Metadata Desk and Media Redactor are one Image Cleaner. Old links `#prompt`, `#metadata` and `#media` redirect (`src/lib/navigation.ts`). CLI and MCP commands are unchanged.

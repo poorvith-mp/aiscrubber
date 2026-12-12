@@ -1,4 +1,4 @@
-import { BarChart3, Cloud, FileText, HardDrive, Star, Image as ImageIcon, KeyRound, Scale, ShieldCheck, SlidersHorizontal, TriangleAlert, Type, type LucideIcon } from 'lucide-react';
+import { BarChart3, Cloud, FileText, HardDrive, Star, Image as ImageIcon, KeyRound, Scale, ShieldCheck, SlidersHorizontal, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { siteText } from '../lib/siteText';
 
 const UPDATED = '12 December 2026';
@@ -12,7 +12,6 @@ const STAYS: { Icon: LucideIcon; text: string }[] = [
 ];
 
 const LEAVES: { Icon: LucideIcon; title: string; text: string }[] = [
-  { Icon: Type, title: 'Fonts', text: 'The page loads its fonts from Google Fonts.' },
   { Icon: Star, title: 'Star count', text: 'It asks GitHub how many stars the repo has.' },
   { Icon: BarChart3, title: 'Visit counts', text: 'Which pages get read, and roughly how. Details below.' },
 ];

@@ -16,13 +16,12 @@
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <!-- Tab and home-screen icons: the bracket mark with the purple bar -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AIScrubber" />
@@ -87,7 +86,7 @@
             {
               "@type": "Question",
               "name": "Does AIScrubber send my text, logs or photos to a server?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. Detection, redaction and image cleanup run in your browser tab. The site loads Google Fonts and a public GitHub star count, and neither request carries anything you paste or drop." }
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Detection, redaction and image cleanup run in your browser tab. The site only fetches a public GitHub star count and an anonymous visit count, and neither request carries anything you paste or drop." }
             },
             {
               "@type": "Question",

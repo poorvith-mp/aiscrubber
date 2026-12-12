@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import {
   Camera,
   Download,
@@ -204,6 +203,7 @@ export function ImageWorkspace({ onWorkflowSuccess, initialView = 'inside' }: { 
 
   async function downloadAll() {
     setBusy(true);
+    const { default: JSZip } = await import('jszip');
     const zip = new JSZip();
     const failed: string[] = [];
     for (const item of items) {
