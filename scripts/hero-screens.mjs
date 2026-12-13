@@ -1,5 +1,5 @@
-// Captures the real product screens shown in the landing page's laptop and phone, in light and dark.
-// Re-run it whenever the Text Scrubber or Image Cleaner looks different:
+// Captures the real Image Cleaner screen shown in the landing page's phone, in light and dark.
+// (The laptop plays the Text Scrubber demo from public/media instead.) Re-run it whenever the Image Cleaner looks different:
 //
 //   npm run dev                                  (in another terminal)
 //   node scripts/hero-screens.mjs [http://localhost:5173]
@@ -25,10 +25,8 @@ const BROWSERS = [
   '/usr/bin/chromium',
 ].filter(Boolean);
 
-// Sized to the device screens in src/index.css: the laptop shows 728 x 425 px under its address
-// bar, the phone 172 x 347 px under its status bar. Captured at about 2x so they stay sharp on high-density displays.
+// Sized to the phone screen in src/index.css: 172 x 347 px under its status bar. Captured at about 2x so it stays sharp on high-density displays.
 const SHOTS = [
-  { name: 'laptop', width: 1280, height: 747, scale: 1.15, mobile: false, path: '/text-scrubber', click: ['Try a sample', 'Developer logs'] },
   { name: 'phone', width: 390, height: 787, scale: 2, mobile: true, path: '/image-cleaner', upload: true },
 ];
 

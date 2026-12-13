@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     // HTML, robots.txt and the kit routes go through the Worker; built JS/CSS chunks skip it.
-    "run_worker_first": ["/*", "!/assets/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/media/*"]
   },
   // Settings and content published by the admin (read only here).
   "kv_namespaces": [{ "binding": "SITE_KV", "id": "355206b01d0c4e73afc5c0684f3bd698" }],

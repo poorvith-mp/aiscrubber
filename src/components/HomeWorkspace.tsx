@@ -25,6 +25,7 @@ import {
 import { isPlainClick, NAV_ITEMS, pathFor, type ToolView } from '../lib/navigation';
 import { siteText } from '../lib/siteText';
 import { BrandLogo, GithubIcon } from './Brand';
+import { DemoLoop } from './DemoLoop';
 import { FaqList } from './FaqList';
 import { PRODUCT_ICONS } from './SiteHeader';
 
@@ -51,13 +52,13 @@ function useCopy() {
   return { copied, copy };
 }
 
-/* Hero devices: the real Text Scrubber on the laptop and Image Cleaner on the phone.
-   The screens are captured from the app by scripts/hero-screens.mjs; re-run it when the tools change.
-   Only the current theme's pair is loaded. */
+/* Hero devices: the Text Scrubber demo plays on the laptop; the phone shows the real Image Cleaner,
+   captured from the app by scripts/hero-screens.mjs (re-run it when that tool changes).
+   Only the current theme's files are loaded. */
 function HeroDevices({ light }: { light: boolean }) {
   const theme = light ? 'light' : 'dark';
   return (
-    <div className="devices" aria-hidden="true">
+    <div className="devices">
       <div className="laptop">
         <div className="laptop-lid">
           <span className="laptop-cam" />
@@ -66,7 +67,8 @@ function HeroDevices({ light }: { light: boolean }) {
               <span className="dots"><i /><i /><i /></span>
               <span className="browser-url">aiscrubber.poorvithmp.com/text-scrubber</span>
             </div>
-            <img src={`/hero/laptop-${theme}.webp`} alt="" width={1472} height={859} fetchPriority="high" decoding="async" />
+            <DemoLoop demo="01-hero" theme={theme} layout="desktop" eager className="laptop-demo"
+              alt="AIScrubber replaces an email address and IP address with tokens before the text is copied." />
           </div>
         </div>
         <div className="laptop-base"><span /></div>
@@ -78,82 +80,14 @@ function HeroDevices({ light }: { light: boolean }) {
             <span>9:41</span>
             <span className="phone-status-icons"><i className="signal" /><i className="battery" /></span>
           </div>
-          <img src={`/hero/phone-${theme}.webp`} alt="" width={780} height={1574} decoding="async" />
+          <img src={`/hero/phone-${theme}.webp`} alt="" aria-hidden="true" width={780} height={1574} decoding="async" />
         </div>
       </div>
     </div>
   );
 }
 
-/* Isometric rule blocks, drawn from the brand mark ------------------- */
-
-function IsoStack({ layers, x }: { layers: number; x: number }) {
-  const a = 92;
-  const b = 46;
-  const h = 46;
-  const base = 262;
-  const topY = base - layers * h - 2 * b;
-  return (
-    <g className="iso-stack">
-      {Array.from({ length: layers }, (_, i) => {
-        const y = base - (i + 1) * h - 2 * b;
-        return (
-          <g key={i} className="iso-layer" style={{ '--i': i + layers } as React.CSSProperties}>
-            <polygon points={`${x - a},${y + b} ${x},${y + 2 * b} ${x},${y + 2 * b + h} ${x - a},${y + b + h}`} fill="url(#iso-left)" stroke="#c9c4fb" strokeWidth="0.75" />
-            <polygon points={`${x},${y + 2 * b} ${x + a},${y + b} ${x + a},${y + b + h} ${x},${y + 2 * b + h}`} fill="url(#iso-right)" stroke="#a7a0f6" strokeWidth="0.75" />
-          </g>
-        );
-      })}
-      <g className="iso-layer iso-cap" style={{ '--i': layers * 2 } as React.CSSProperties}>
-      <polygon points={`${x},${topY} ${x + a},${topY + b} ${x},${topY + 2 * b} ${x - a},${topY + b}`} fill="url(#iso-top)" />
-      <g transform={`matrix(${a / 64} ${b / 64} ${-a / 64} ${b / 64} ${x} ${topY})`}>
-        <path d="M27 18h-9v28h9M37 18h9v28h-9" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="24" y="29" width="16" height="6" rx="1.5" fill="#fff" />
-      </g>
-      </g>
-    </g>
-  );
-}
-
-function RuleBlocks() {
-  return (
-    <svg viewBox="0 0 760 270" data-reveal className="rule-blocks w-full max-w-3xl mx-auto" role="img" aria-label="Three stacks of rule blocks, one, two and three high">
-      <defs>
-        <linearGradient id="iso-top" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7d74ec" />
-          <stop offset="1" stopColor="#a39cf7" />
-        </linearGradient>
-        <linearGradient id="iso-left" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#a8a2f8" />
-          <stop offset="1" stopColor="#c3befb" />
-        </linearGradient>
-        <linearGradient id="iso-right" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#8b84f2" />
-          <stop offset="1" stopColor="#ada7f9" />
-        </linearGradient>
-      </defs>
-      <IsoStack layers={1} x={150} />
-      <IsoStack layers={2} x={380} />
-      <IsoStack layers={3} x={610} />
-    </svg>
-  );
-}
-
 /* Page --------------------------------------------------------------- */
-
-const TERMINAL_LINES: React.ReactNode[] = [
-  <><span className="t-prompt">$</span> npx aiscrubber inspect app.log</>,
-  <span className="t-dim">Inspection Report: app.log</span>,
-  <span className="t-dim">Size: 129 bytes | Threats Discovered: 3</span>,
-  '',
-  <>{'  '}<span className="t-bad">✖</span> Email addresses exposed (1 instance)</>,
-  <>{'  '}<span className="t-bad">✖</span> IP addresses exposed (1 instance)</>,
-  <>{'  '}<span className="t-bad">✖</span> API keys and tokens exposed (1 instance)</>,
-  '',
-  <><span className="t-prompt">$</span> npx aiscrubber scrub app.log</>,
-  <>ERROR checkout failed for <span className="t-token">[EMAIL_1]</span> from <span className="t-token">[IP_1]</span></>,
-  <>Authorization: <span className="t-token">[SECRET_1]</span></>,
-];
 
 /** Adds `is-in` to every [data-reveal] element once it scrolls into view. */
 function useReveal() {
@@ -223,6 +157,7 @@ export function HomeWorkspace({ onSelectTool, onFeedback, starCount, light }: Ho
       {/* Stats + quick start */}
       <section className="card-wide">
         <h2 className="title-3 text-center">{siteText('home.stats.title', 'Built for the moment before you paste')}</h2>
+        <DemoLoop demo="02-before-after" theme={light ? 'light' : 'dark'} className="paste-demo" alt="The scrubbed checkout log retains ticket 214 and hides two contact identifiers." />
         <dl className="stats">
           <div><dt>Uploads</dt><dd>0</dd></div>
           <div><dt>Built-in detectors</dt><dd>{HOME_DETECTOR_COUNT}</dd></div>
@@ -255,15 +190,7 @@ export function HomeWorkspace({ onSelectTool, onFeedback, starCount, light }: Ho
           </div>
         </div>
 
-        <div className="terminal" data-reveal aria-label="Example terminal session">
-          <div className="terminal-bar">
-            <span className="dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="terminal-title">~/projects/checkout</span>
-          </div>
-          <pre className="terminal-body">
-            {TERMINAL_LINES.map((line, i) => <span key={i} className="t-line" style={{ '--i': i } as React.CSSProperties}>{line}{'\n'}</span>)}
-          </pre>
-        </div>
+        <DemoLoop demo="03-cli" theme="black" className="night-demo" alt="The CLI inspects app.log and replaces an email and IP address with tokens." />
 
         <div className="section-head section-head-dark">
           <div>
@@ -305,7 +232,7 @@ export function HomeWorkspace({ onSelectTool, onFeedback, starCount, light }: Ho
             <a href={pathFor('docs')} onClick={go('docs')} className="pill pill-soft pill-lg">Rules guide</a>
           </div>
         </div>
-        <div className="py-8 sm:py-12"><RuleBlocks /></div>
+        <DemoLoop demo="04-custom-rules" theme={light ? 'light' : 'dark'} className="rules-demo" alt="A custom ticket rule replaces OPS-2048 with [TICKET_1]." />
         <div className="section-head">
           <div>
             <h3 className="title-2">{siteText('home.packs.title', 'Ready-made rule packs.')}</h3>

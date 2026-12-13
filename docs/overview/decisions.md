@@ -2,6 +2,7 @@
 
 One line each, newest first.
 
+- **2026-12-13** · Landing visuals are product demos (60 fps WebP loops, no 30 fps) instead of the drawn terminal, rule blocks and laptop screenshot. Loops (about 0.8 MB each, 10 MB in all) are committed and served as static files from this site, so no new origin enters the CSP and nothing is sent anywhere. Stills stay in the repo and are the fallback for slow connections, data saver and reduced motion.
 - **2026-12-13** · Search data lives in `src/lib/seo.ts` (per-page card, keywords, FAQ) and `src/lib/guides.ts` (question-shaped guides). FAQ text is shown on the page and published as FAQPage data from the same list, so they cannot drift. Guides, the sitemap and `llms.txt` are generated (`npm run guides`) and committed as static HTML so crawlers and AI agents read them without JavaScript; a test fails if they are stale.
 - **2026-12-13** · First load: per-page HTML files with `modulepreload` for each page's chunk replace the spinner fallback; JSZip loads only when a ZIP is built; hero entrance motion moves but never hides content, so text and screens count as painted at once.
 - **2026-12-13** · Fonts are self-hosted (Latin subset of Figtree and IBM Plex Mono, OFL) instead of Google Fonts: one fewer origin in the CSP and no CSS-then-font request chain on first load.
